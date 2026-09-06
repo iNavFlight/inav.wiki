@@ -41,7 +41,6 @@
 [Howto: CC3D flight controller, minimOSD , telemetry and GPS for fixed wing](Howto:-CC3D-flight-controller,-minimOSD-,-telemetry-and-GPS-for-fixed-wing)\
 [Howto: CC3D flight controller, minimOSD, GPS and LTM telemetry for fixed wing](Howto:-CC3D-flight-controller,-minimOSD,-GPS-and-LTM-telemetry-for-fixed-wing)\
 [INAV for BetaFlight users](INAV-for-BetaFlight-users)\
-[launch mode](launch-mode)\
 [Multirotor guide](Multirotor-guide)\
 [YouTube video guides](YouTube-video-guides)\
 DevDocs [Getting Started.md](https://github.com/iNavFlight/inav/blob/master/docs/Getting%20Started.md)\
