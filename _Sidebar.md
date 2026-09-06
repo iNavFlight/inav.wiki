@@ -91,7 +91,7 @@ Assign flight modes to transmitter switches\
 [Navigation Modes](Navigation-modes)\
 [Return to Home](https://github.com/iNavFlight/inav/wiki/Navigation-Mode:-Return-to-Home)\
 [Fixed Wing Autolaunch](Fixed-Wing-Autolaunch)\
-[Auto Launch](Auto-Launch-(NAV_LAUNCH))
+[Auto Launch](Auto-Launch-(NAV_LAUNCH))\
 [Fixed Wing Auto Speed](Auto-Speed-Mode)\
 
 **Configuration Tab**\
