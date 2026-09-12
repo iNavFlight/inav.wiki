@@ -132,6 +132,7 @@ Setup and usage for terrain following & GPS-free position hold
 
 <details>
 <summary>OSD and VTx</summary>
+
 [OSD custom messages](OSD-custom-messages)\
 [OSD Hud and ESP32 radars](OSD-Hud-and-ESP32-radars)\
 DevDocs [OSD.md](https://github.com/iNavFlight/inav/blob/master/docs/OSD.md)\
