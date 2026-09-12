@@ -5,20 +5,8 @@ The settings are found under the Configurator OSD tab. The layout has changed sl
 ![Custom elements GV](https://github.com/iNavFlight/inav/assets/47995726/26c8b12d-27da-4a10-9ce7-e8b42289623b) 
 ![elements](https://github.com/iNavFlight/inav/assets/47995726/33bb28e2-d090-4716-b01c-6a0aec59f9eb)
 
-Each custom OSD element has three configurable spaces (eight from INAV 8.0.0), with each having an activation condition. You're not required to use all the configuration custom spaces, if all elements are active. The custom configurable spaces can either be a character from the OSD font, data from the programming framework, or text. 
-
-### INAV 9.1 changes
-The UI layout has been changed to combine both Custom OSD boxes into one. It is located on the left side of the OSD preview.      
-   
-<img width="289" height="192" alt="INAV 9 1 UI" src="https://github.com/user-attachments/assets/abeb0feb-8483-4363-a18a-2eb72d203f6c" />
-
-Functionally it still works the same as it has since INAV 8.0. But it now includes quick access to the font table when selecting a Static ICON.
- 
-<img width="529" height="551" alt="ICON static font table" src="https://github.com/user-attachments/assets/eb840e49-d707-4009-bf2a-f0534f69cc27" />
-
-> [!NOTE]
-> Currently, only the first 255 characters are supported by Static custom OSD elements.  
-_________________
+Each custom OSD element has three configurable spaces (**eight from INAV 8.0.0**), with each having an activation condition.    
+You're not required to use all the configuration custom spaces, if all elements are active. 
 
 ### These are the options available in each configurable field.
 
@@ -33,8 +21,22 @@ _________________
 | **Logic Condition #**         | Status of the logic condition can be displayed in these decimal format's [`00000` `0000` `000` `00` `0` `0000.0` `000.00` `000.0` `00.00` `00.0` `0.0`] (Added in INAV 8.0.0) |
 | **VISIBILITY** | Choose when to display custom message - **Always** or as the result of a **Global Variable** or **Logic Condition** being met        |
 
+### INAV 9.1 changes
+The UI layout has been changed to combine both Custom OSD boxes into one. It is located on the left side of the OSD preview.      
+   
+<img width="289" height="192" alt="INAV 9 1 UI" src="https://github.com/user-attachments/assets/abeb0feb-8483-4363-a18a-2eb72d203f6c" />
 
-This [video](https://youtu.be/BqkDo-2O7js?si=_vOAHQn2N0MGbKdl&t=81) made by the features' developer. Shows an example of a custom element, which is the **!GROUND!** message, and a GV containing Lidar altitude above the surface. With a static altitude character beside it.
+Functionally it still works the same as it has since INAV 8.0. But it now includes quick access to the font table when selecting a Static ICON.
+
+> [!NOTE]
+> Currently INAV 9.1 only supports the first 255 characters from the font table, when using Static custom OSD ICON. 
+ 
+<img width="529" height="551" alt="ICON static font table" src="https://github.com/user-attachments/assets/eb840e49-d707-4009-bf2a-f0534f69cc27" />
+
+### INAV 10.0 changes
+Now with 16bit support. All 512 OSD characters are available for user selection when using the static Custom OSD ICON. 
+
+<img width="526" height="517" alt="256 - 512" src="https://github.com/user-attachments/assets/7d99ce50-b28f-44cb-b36d-686048b7ba15" />
 
 _________________
 
