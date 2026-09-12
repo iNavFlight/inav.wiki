@@ -234,7 +234,8 @@ DevDocs [VTOL.md](https://github.com/iNavFlight/inav/blob/master/docs/VTOL.md)
 [Source Enums](https://github.com/iNavFlight/inav/blob/master/docs/development/msp/inav_enums_ref.md)\
 [Features safe to add and remove to fit your needs.](Features-safe-to-add-and-remove-to-fit-your-needs.)\
 [Developer info](Developer-info)\
-[Making a new Virtualbox to make your own INAV](Making-a-new-Virtualbox-to-make-your-own-INAV)\[OrangeRX LRS RX and OMNIBUS F4](OrangeRX-LRS-RX-and-OMNIBUS-F4)\
+[Making a new Virtualbox to make your own INAV](Making-a-new-Virtualbox-to-make-your-own-INAV)\
+[OrangeRX LRS RX and OMNIBUS F4](OrangeRX-LRS-RX-and-OMNIBUS-F4)\
 [Rate Dynamics](Rate-Dynamics)\
 [Target and Sensor support](Target-and-Sensor-support)\
 [Ublox 3.01 firmware and Galileo](Ublox-3.01-firmware-and-Galileo)\
