@@ -83,7 +83,9 @@ Set aircraft type and how its controlled
 [**Outputs Tab**](Outputs-Tab)\
 Set ESC Protocol and Servo Parameters
 
-**Modes Tab**\
+<details>
+<summary>**Modes Tab**</summary>
+
 Assign flight modes to transmitter switches\
 [Standard Modes](Modes)\
 [Navigation Modes](Navigation-modes)\
@@ -129,8 +131,6 @@ Setup and usage for terrain following & GPS-free position hold
 
 <details>
 <summary>OSD and VTx</summary>
-
-DevDocs [Betaflight 4.3 compatible OSD.md](https://github.com/iNavFlight/inav/blob/master/docs/Betaflight%204.3%20compatible%20OSD.md)\
 [OSD custom messages](OSD-custom-messages)\
 [OSD Hud and ESP32 radars](OSD-Hud-and-ESP32-radars)\
 DevDocs [OSD.md](https://github.com/iNavFlight/inav/blob/master/docs/OSD.md)\
