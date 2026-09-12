@@ -84,7 +84,7 @@ Set aircraft type and how its controlled
 Set ESC Protocol and Servo Parameters
 
 <details>
-<summary>**Modes Tab**</summary>
+<summary>Modes Tab</summary>
 
 Assign flight modes to transmitter switches\
 [Standard Modes](Modes)\
@@ -93,6 +93,7 @@ Assign flight modes to transmitter switches\
 [Fixed Wing Autolaunch](Fixed-Wing-Autolaunch)\
 [Auto Launch](Auto-Launch-(NAV_LAUNCH))\
 [Fixed Wing Auto Speed](Auto-Speed-Mode)
+</details>
 
 **Configuration Tab**\
 No wiki page currently
