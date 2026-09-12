@@ -38,8 +38,6 @@
 
 [Getting started with iNav](Getting-started-with-iNav)\
 [Fixed Wing Guide](Fixed-Wing-Guide)\
-[Howto: CC3D flight controller, minimOSD , telemetry and GPS for fixed wing](Howto:-CC3D-flight-controller,-minimOSD-,-telemetry-and-GPS-for-fixed-wing)\
-[Howto: CC3D flight controller, minimOSD, GPS and LTM telemetry for fixed wing](Howto:-CC3D-flight-controller,-minimOSD,-GPS-and-LTM-telemetry-for-fixed-wing)\
 [INAV for BetaFlight users](INAV-for-BetaFlight-users)\
 [Multirotor guide](Multirotor-guide)\
 [YouTube video guides](YouTube-video-guides)\
