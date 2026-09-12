@@ -192,8 +192,8 @@ Log when FC is connected via USB
 <details>
 <summary>Blackbox</summary>
 
-DevDocs [Blackbox.md](https://github.com/iNavFlight/inav/blob/master/docs/Blackbox.md)\
 [INAV blackbox variables](INAV-blackbox-variables)\
+DevDocs [Blackbox.md](https://github.com/iNavFlight/inav/blob/master/docs/Blackbox.md)\
 DevDocs [USB_Mass_Storage_(MSC)_mode.md](https://github.com/iNavFlight/inav/blob/master/docs/USB_Mass_Storage_(MSC)_mode.md)
 </details>
 
