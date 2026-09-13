@@ -5,15 +5,15 @@ Fixedwing Auto Speed is a mode that allows your airplane to hold the flight spee
 
 
 ## General Setup
-* Speed targets can be either Airspeed. Or GPS/Baro based 3Dspeed, which will require a GNSS satellite fix.
-* Auto Speed is enable in the Modes Tab
+* Speed targets can be either Airspeed, or GPS/Baro based 3D Ground speed, which will require a GNSS satellite fix.
+* Auto Speed is enable in the Modes Tab.
 
 <img width="1115" height="97" alt="image" src="https://github.com/user-attachments/assets/e038cb49-77c8-41bf-82f1-dee4eb3df4b8" />
 
 
 The default Auto Speed target is **Airspeed**. This can be derived from either a Pitot tube sensor or Virtual Pitot.   
 
-If you want the ability to have both Airspeed and 3Dspeed on the same channel/switch. You must make the mode slider bar wide enough to cover the mid switch position as well.  
+If you want the ability to have both Airspeed and 3Dspeed on the same channel/switch. You need to make the mode slider bar wide enough to cover the mid switch position as well.  
 Using 3Dspeed in this way will require a 3 position switch. And can be enabled by using the `Disable Auto Speed Airspeed` boolean function in the Programming Tab.
 
 <img width="1104" height="73" alt="image" src="https://github.com/user-attachments/assets/540ff234-d5a5-4114-96a4-155bc57f1a0c" />
@@ -21,22 +21,16 @@ Using 3Dspeed in this way will require a 3 position switch. And can be enabled b
 In the above example. The channel mid point will disable the Airspeed target, and enable the 3Dspeed target in the middle switch position.  
 And in the high switch position `[2000us]` you will have the Airspeed target.  
 
-The speed target _adjustment_ is placed on the THROTTLE channel **(Ch 4)** by default. But you could also place it on
-any other spare Aux RC channel, and mix it to a Pot or Slider in your radio.
+The speed target _adjustment_ is set to the THROTTLE channel by default. But if you have a spare Aux RC channel, you can use it instead, and mix it to a Pot or Slider on your radio.  
+`fw_auto_speed_channel` is the setting used to select the channel you require. It is also found in the **Advanced Tuning** tab.
 
-`fw_auto_speed_channel` is the setting used to select the channel you require. It is also found in the _Advanced Tuning tab_.
 
-|Default | Min | Max|
-|-- | -- | -- |
-|4 | 4 | MAX_SUPPORTED_RC_CHANNEL_COUNT|
-
-If you need to exit Auto Speed mode. You can either move the mode switch to the OFF position.    
-Or if you have `fw_auto_speed_channel` set to the throttle channel for speed target adjustment. You can lower the throttle stick to zero, then raise it again for manual throttle control. But make sure you cycle the Auto Speed mode switch to OFF, so you can reactivate it again.
+To exit Auto Speed mode. You can either move the mode switch to the OFF position. Or if you have `fw_auto_speed_channel` set to the throttle channel for speed target adjustment. You can lower the throttle stick to zero, then raise it again for manual throttle control. But make sure you cycle the Auto Speed mode switch to OFF, so you can reactivate it again when required.
 
 ## OSD
 
-* An OSD field can also be selected in the OSD Tab.    
-It will display the target speed with a the letter **A** (Airspeed) or **G** (Ground/3Dspeed) next to it, depending on the speed source you select.     
+* An OSD element can also be selected in the OSD Tab.    
+It will display the target speed with a the letter **A** (Airspeed) or **G** (Ground/3Dspeed) next to it, depending on the speed source you have selected.     
 `This OSD field is only displayed when Auto Speed mode is active.`  
 **"OFF"** will be displayed if the mode is selected but not active, due to certain flight conditions not being met for safe operation.
 
@@ -45,7 +39,7 @@ It will display the target speed with a the letter **A** (Airspeed) or **G** (Gr
 
 ## Speed Range Setup
 
-* The minimum and maximum speeds which Auto Speed mode can operate within, is selected via 2 settings. Which can also be found in the _Advanced Tuning tab._
+* The minimum and maximum speeds which Auto Speed mode will operate within, is adjusted in the settings below. Which can also be found in the **Advanced Tuning** tab.
 
 <img width="535" height="214" alt="Advanced tuning auto speed" src="https://github.com/user-attachments/assets/874d7dcf-0b59-41cd-9dda-49bf1ab4e890" />
 
@@ -69,10 +63,9 @@ Please ensure `fw_auto_speed_min_speed` is adjusted according to your planes **m
 using `fw_auto_speed_level_min_thr` for stall protection. Which effectively falls back to using the conventional **pitch2thr** method.  
 
 `fw_auto_speed_level_min_thr` Is the minimum throttle that is applied for LEVEL flight in auto speed mode when using **3Dground** as the speed
-target reference `[us]`.      
-Although the actual auto throttle can go lower than this when pitching downwards to reach the setting in `nav_fw_min_thr`.   
-This should be set to provide just enough margin to avoid stalling.    
-The default of 1300us is general safe enough for most airplanes, provide the model DOES NOT have a **high wing loading** or is **under powered**.  
+target reference `[us]`. It should be set to provide just enough margin to avoid a stall.   
+_Although the actual auto throttle can go lower than that to reach `nav_fw_min_thr` when pitching downwards._    
+The default of 1300us is general safe enough for most airplanes, provided the model DOES NOT have a high wing loading, excess drag or is under powered.  
 
 
 ## Functions of operation
@@ -85,12 +78,12 @@ Both of these can also be found in the **Advanced Tuning** tab under **Fixed Win
 >[!Warning]
  Adjusting these setting will also influence the navigation **pitch2thr** function. So make sure you understand the operation of pitch2thr.
 
-* Motor stop is disabled when using Auto speed regardless of other Nav settings.   
-In light of this, for safety reasons, Auto speed mode is included in the Nav arming blocker so it MUST be disabled before arming.   
-It also will not activate until the plane has detected it is airborne.
+* Motor stop is disabled when using Auto Speed regardless of other Nav settings.   
+In light of this, for safety reasons, Auto Speed mode is included in the Nav arming blocker, so it MUST be disabled before arming.   
+The plane must detect it's airborne before it will become active.
 
 * Fixedwing Auto Speed mode can be activated in all flight modes except MANUAL.  
-It also will NOT function during FAILSAFE or an Emergency Landing. And certain phases of navigation, where it's not sensible to use it.
+It will also NOT function during FAILSAFE or an Emergency Landing. And certain phases of navigation, where it's not sensible to use it.
 
 ## PID tuning Auto Speed mode throttle response 
 
@@ -100,14 +93,14 @@ The PID settings can be found in the **Tuning Tab** > **Additional PID gains** >
 <img width="1127" height="122" alt="Auto Speed PID" src="https://github.com/user-attachments/assets/107f54df-0df0-424c-ba6d-d6434b3d3437" />
 
 
-* When it comes to tuning the Auto Speed mode throttle PIDs. You will likely find it’s only the Proportional and Integral that require tuning. 
+* When it comes to tuning the Auto Speed mode throttle PIDs. You will likely find it’s only the **Proportional** and **Integral** gains that require tuning. 
 
 * If you feel the airplane is reacting too slowly to acquiring the target speed. You can start increasing the `nav_fw_auto_speed_p` by 5 at a time, to allow it to work faster.
 
 * If the flight speed _consistency_ wanders above or below the target speed, by more than a few km/h. You can increase `nav_fw_auto_speed_i` by 5 at a time, until it more closely holds the target speed.
 
-* If you are using Auto Speed mode for aerobatics in Acro mode. And you feel the auto throttle is not reacting fast enough, when you command the plane to pull a rapid loop. You can slightly reduce `fw_auto_speed_thr_smoothing`.   
-Or conversely, if the auto throttle seems to be responding too rapidly while in level flight. You can increase `fw_auto_speed_thr_smoothing` slightly for greater smoothing.
+* If you are using Auto Speed mode for aerobatics in Acro mode. And you feel the auto throttle is not reacting fast enough when you command the plane to pull a rapid loop. You can slightly reduce `fw_auto_speed_thr_smoothing`.   
+Or conversely, if the auto throttle seems to be responding too rapidly while in level flight. You can increase `fw_auto_speed_thr_smoothing` to reduce the effect.
 
 The default gains should be sufficient for most airplanes. But this will depend on the specific thrust, drag and weight of your airplane.   
 **e.g.** If your airplane is light and has a lot of thrust with a low drag coefficient, the default PIDs will likely be fine. But if your plane has a lower power output and is heavier. Then you will likely need to increase the Auto Speed gains.  
@@ -119,10 +112,12 @@ But if you want your airplane to meet a navigation altitude target at any cost. 
 ## Other information
 
 * Note that fixewing Auto Speed mode can assist in providing a more accurate AutoTune.  
-As well as significantly increasing fixedwing WP turning and tracking accuracy.
+As well as increasing fixedwing WP turning and tracking accuracy.
 
-* INAV 10.0 also allows a fixed wing speed target to be set for each WayPoint. This is useful in cases when you require the speed target to change on different legs of the mission. This was previously only possible on multicopter platforms.
+* INAV 10.0 also allows a fixed wing speed target to be set for each Waypoint. This is useful in cases when you require the speed target to change on different legs of the mission. This was previously only possible on multicopter platforms.
 
-## Blackbox Logging.
+## Blackbox Logging
 
-Blackbox speed demand uses target velocity that is otherwise unused for FW: X used for airspeed, Y for ground speed
+Blackbox speed demand uses target velocity that is otherwise unused for FW.     
+`X` - Airspeed  
+`Y` - 3D Ground speed
