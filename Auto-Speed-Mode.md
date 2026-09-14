@@ -1,7 +1,7 @@
 ### Available in INAV 10.0
 
 # Introduction 
-Fixedwing Auto Speed is a mode that allows your airplane to hold the flight speed you choose, in place of the throttle based cruise speed.   
+Fixedwing Auto Speed is a mode that allows your airplane to hold the flight speed you choose, in place of thrust based speed.   
 
 
 ## General Setup
@@ -64,8 +64,8 @@ using `fw_auto_speed_level_min_thr` for stall protection. Which effectively fall
 
 `fw_auto_speed_level_min_thr` Is the minimum throttle that is applied for LEVEL flight in auto speed mode when using **3Dground** as the speed
 target reference `[us]`. It should be set to provide just enough margin to avoid a stall.   
-_Although the actual auto throttle can go lower than that to reach `nav_fw_min_thr` when pitching downwards._    
-The default of 1300us is general safe enough for most airplanes, provided the model DOES NOT have a high wing loading, excess drag or is under powered.  
+_Although the actual auto throttle can go lower than that, to reach `nav_fw_min_thr` when pitching downwards._    
+The default of 1300us is general safe enough for most airplanes, provided the model DOES NOT have a high wing loading, excessive drag or is under powered.  
 
 
 ## Functions of operation
@@ -76,11 +76,11 @@ The default of 1300us is general safe enough for most airplanes, provided the mo
 Both of these can also be found in the **Advanced Tuning** tab under **Fixed Wing Navigation Settings**.
 
 >[!Warning]
- Adjusting these setting will also influence the navigation **pitch2thr** function. So make sure you understand the operation of pitch2thr.
+ Adjusting these setting will also influence the navigation **pitch2thr** function. So make sure you understand the operation of [pitch2thr](https://github.com/iNavFlight/inav/blob/maintenance-10.x/docs/development/fixed-wing-pitch2thr-tuning.md).
 
 * Motor stop is disabled when using Auto Speed regardless of other Nav settings.   
 In light of this, for safety reasons, Auto Speed mode is included in the Nav arming blocker, so it MUST be disabled before arming.   
-The plane must detect it's airborne before it will become active.
+The plane must detect it's airborne before Auto Speed will become active.
 
 * Fixedwing Auto Speed mode can be activated in all flight modes except MANUAL.  
 It will also NOT function during FAILSAFE or an Emergency Landing. And certain phases of navigation, where it's not sensible to use it.
