@@ -5,7 +5,7 @@
 <details>
 <summary>INAV Version Release Notes</summary>
 
-[10.0.0 Release Notes](10.0-Release-Notes)\
+[10.0 Release Notes](10.0-Release-Notes)\
 [9.1.0 Release Notes](9.1.0-Release-Notes)\
 [9.0.0 Release Notes](9.0.0-Release-Notes)\
 [8.0.0 Release Notes](8.0.0-Release-Notes)\
