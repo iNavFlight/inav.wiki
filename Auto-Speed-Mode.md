@@ -118,6 +118,8 @@ As well as increasing fixedwing WP turning and tracking accuracy.
 
 ## Blackbox Logging
 
-Blackbox speed demand uses target velocity that is otherwise unused for FW.     
+Auto speed PID P and I terms are logged under `fwAutoSpeedP `and `fwAutoSpeedI`.
+
+Blackbox speed demand is logged using target velocity that is otherwise unused for FW.     
 `X` - Airspeed  
-`Y` - 3D Ground speed
+`Y` - 3D Ground speed (`X`will also display a `1` if airspeed override is active)
