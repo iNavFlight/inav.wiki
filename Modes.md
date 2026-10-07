@@ -19,6 +19,7 @@ Scroll down to the [AUXILIARY CONFIGURATION](#AUXILIARY-CONFIGURATION) section f
 - [ALTHOLD](#althold)
 - [AUTO LEVEL TRIM](#auto-level-trim-fw) **FW**
 - [AUTOTUNE](#autotune-fw) **FW**
+- [FW AUTO SPEED](#fw-auto-speed) **FW** 
 - [BEEPER](#BEEPER)
 - [BEEPER MUTE](#BEEPER-MUTE)
 - [BLACKBOX](#blackbox)
@@ -32,6 +33,7 @@ Scroll down to the [AUXILIARY CONFIGURATION](#AUXILIARY-CONFIGURATION) section f
 - [HEADING HOLD](#heading-hold)
 - [HOME RESET](#home-reset)
 - [HORIZON](#horizon)
+- [IN FIGHT STICK MENU](#inflight-stick-menu)
 - [KILLSWITCH](#killswitch)
 - [LEDLOW](#ledlow)
 - [LOITER CHANGE](#loiter-change-fw) **FW**
@@ -49,6 +51,7 @@ Scroll down to the [AUXILIARY CONFIGURATION](#AUXILIARY-CONFIGURATION) section f
 - [SOARING](#soaring-fw) **FW**
 - [SURFACE](#surface)
 - [TELEMETRY](#telemetry)
+- [TERRAIN AGL HOLD](#terrain-agl-hold) **FW**
 - [TURN ASSIST](#turn-assist) **FW**
 - [TURTLE](#turtle-mc) **MC**
 - [USER1 & USER2 & USER3 & USER4](#USER)  (aka PinIO)
@@ -201,7 +204,11 @@ Currently AUTOTUNE doesn't save gains to the EEPROM - you have to save it manual
 
 For a step-by-step walkthrough of flying AUTOTUNE, see [Airplane Autotune instructions](https://github.com/iNavFlight/inav/blob/master/docs/Autotune%20-%20fixedwing.md).
 
+### FW AUTO SPEED
 
+Fixedwing Auto Speed allows your airplane to hold the flight speed you choose, in place of thrust based speed.  
+Speed targets can be either Airspeed, or GPS/Baro based 3D Ground speed, which will require a GNSS satellite fix.  
+Full setup details can be found [here](https://github.com/iNavFlight/inav/wiki/Auto-Speed-Mode).
 
 ### BEEPER
 
@@ -283,6 +290,12 @@ But can be made smoother by altering these setting -
 `max_angle_inclination_pit = 900`
 `fw_d_level = 95` OR `mc_d_level = 95`.
 This will allow for a more linear stick feel, equivalent to Acro. And only permit the transition to occur near maximum stick deflection, or around 85° roll or pitch angle from level, when you're certain you want to command a roll or flip. This can be applied to both MC and FW platforms.
+
+### INFLIGHT STICK MENU
+
+The OSD Command Menu System can also be accessed while in-flight via a mode switch. This allows you to alter and tune setting using the sticks, while in a navigation flight mode that holds altitude. 
+
+Full details are found [here](https://inavflight.github.io/docs/next/advanced-features/in-flight-osd-menu).
 
 ### KILLSWITCH
 
@@ -442,6 +455,13 @@ Set these values to your rangefinder's **reliable** range, not its maximum range
 
 
 ### TELEMETRY
+
+### TERRAIN AGL HOLD
+
+Terrain AGL Hold works in the same way as fixedwing Cruise mode. But instead of holding a set altitude above launch, it follows the altitude of the terrain under the aircraft. It will cause the aircraft to climb or descend according to the topography of your flight location. 
+This mode requires the Terrain AGL altitude data of your flight region to be loaded onto the flight controllers SD logging card.
+
+Full details can be found [here](https://inavflight.github.io/docs/next/advanced-features/terrain-agl-hold).
 
 ### TURN ASSIST
 
