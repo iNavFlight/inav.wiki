@@ -33,7 +33,7 @@ Scroll down to the [AUXILIARY CONFIGURATION](#AUXILIARY-CONFIGURATION) section f
 - [HEADING HOLD](#heading-hold)
 - [HOME RESET](#home-reset)
 - [HORIZON](#horizon)
-- [IN FIGHT STICK MENU](#inflight-stick-menu)
+- [IN FLIGHT STICK MENU](#inflight-stick-menu)
 - [KILLSWITCH](#killswitch)
 - [LEDLOW](#ledlow)
 - [LOITER CHANGE](#loiter-change-fw) **FW**
