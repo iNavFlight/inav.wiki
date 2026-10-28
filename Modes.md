@@ -98,7 +98,7 @@ For Fixedwing Airmode to become active for flight. It requires `Airmode_throttle
 The link explains how `STICK_CENTER` works. While `STICK_CENTER_ONCE` is activated by the same method. But instead of disabling Airmode when the throttle is lowered below the `throttle_threshold`, it will keep Airmode active until you disarm. This is more beneficial for fixedwing platforms like powered gliders. So they maintain Airmode stabilization at zero throttle.    
 The requirement to also move the sticks from center to activate Airmode, prevents I-term windup before launch, if you don't throw the airplane immediately after raising the throttle.
 
-_People often forget that an Attitude stabilizer which uses a passive means to implement control, like control surfaces, opposed to an active means like motors. Can only hold the attitude it is commanded if it is provided enough airflow over the control surface to do the work._
+_People often forget that an Attitude stabilizer which uses a passive means to implement control, like control surfaces, opposed to an active means like motors. Can only hold the attitude it is commanded if it's provided enough airflow over the control surface to do the work._
 
 Also see [here](https://github.com/iNavFlight/inav/wiki/Tune-INAV-PID%E2%80%90FF-controller-for-fixedwing) for additional information on this topic related to Fixedwings.
 
@@ -167,7 +167,7 @@ Autotune monitors the behavior of the airplane and tunes FeedForward gain (and, 
 >[!Note] 
 >Autotune should ideally be performed at the approximate airspeed the airplane will cruise at.  
 This isn't always an easy thing to accomplish, especially when performing pitch climb maneuvers. But getting this correct can make a considerable difference to overall flight performance.    
->**Full stick** deflection MUST be applied for a reasonable duration in the tuning process. Otherwise the controller will not be tuned to provide the maximum axis rotation rate. 
+>Stick deflection must exceed 50% `fw_autotune_min_stick` for the tuning process to work. **Full stick** deflection must also be applied for a reasonable duration in the tuning process. Otherwise the controller will not be tuned to provide the maximum axis rotation rate.
 
 **How to use:**
 
@@ -183,24 +183,24 @@ Enable AUTOTUNE mode in any non-navigation flight mode. ACRO is the best option,
 _Initially you may notice a soft/slow response if the Rates and Feedforward where far from correct._   
 
 - **Standard PITCH -** When flying level, quickly pull UP full stick for a moment, so the airplane climbs rapidly to an angle you're comfortable with, and then bring the airplane back to level flight, to regain its airspeed.    
-Then do the same for DOWN, pushing full pitch stick for a moment so the plane dives at an angle you're comfortable with, and then bring the airplane back to level flight; repeating the process again several times.  
+Then do the same for DOWN, pushing full pitch stick for a moment so the plane dives at an angle you're comfortable with, and then bring the airplane back to level flight; repeating the process again several times in immediate succession.  
 _Initially you may notice a soft/slow response if the Rates and Feedforward where far from correct._    
 
 - **Standard YAW -** From level, hard-rudder full stick left, then full stick right, repeating several times. Yaw is easy to overlook since roll and pitch maneuvers dominate a typical autotune flight - if you skip hard yaw input, your yaw FeedForward and rate won't be tuned.
 
 - **Advanced ROLL** - IF you and your airplane are **capable** of completing a full 360° roll at full stick deflection, both left and right.   
-_This should complete the autotune process in only one or two attempts._
+_This should complete the autotune process in few consecutive roll attempts. Each immediately following the next._
 
 - **Advanced PITCH** - IF you and your airplane are **capable** of completing a full 360° forward and/or inverted loop.   
 **Not recommended on larger aircraft, or those that have a lower thrust to weight ratio.**       
 Increase the throttle just before you apply enough UP elevator stick to start the loop. Once at the top of the loop, start applying full elevator stick. Then as you are about to exit the bottom half of the loop, start backing off the elevator a little and the throttle.        
 For an inverted loop. Gain some good altitude, and push full DOWN elevator. Remember to start applying full throttle at the bottom half of the inverted loop, as you simultaneously back off the DOWN elevator stick enough to prevent a stall, when the plane is commencing the vertical climb-out half of the loop.   
-_This should complete the autotune process in only one or two attempts._
+_This should complete the autotune process in few consecutive loop attempts. Each immediately following the next._
   
-AUTOTUNE will adjust the gains continuously throughout the flight, but it will take a snapshot of current gains every 5 seconds.  
-When you disable it, the AUTOTUNE gains from last snapshot will be restored. If you turn AUTOTUNE on and off before the 5 seconds elapse; the FF gains and Rates won't be changed.
+AUTOTUNE will adjust the gains continuously throughout the flight by taking a snapshot every 5 seconds.  
+When you disable it, the AUTOTUNE gains from last snapshot will be stored. If you turn AUTOTUNE on and off before the 5 seconds elapse; the FF gains and Rates won't be changed.
 
-Currently AUTOTUNE doesn't save gains to the EEPROM - you have to save it manually, using a [stick combo](https://github.com/iNavFlight/inav/blob/master/docs/Controls.md) or by use it in combination with continuous servo auto trim or the Odometer Stats, which automatically saves settings to the eeprom at disarming.
+Currently AUTOTUNE doesn't save gains to the EEPROM. You have to save it manually when you land, by using a [stick combo](https://github.com/iNavFlight/inav/blob/master/docs/Controls.md) or by use it in combination with continuous servo auto trim or the Odometer Stats, which automatically saves settings to the eeprom at disarming.
 
 For a step-by-step walkthrough of flying AUTOTUNE, see [Airplane Autotune instructions](https://github.com/iNavFlight/inav/blob/master/docs/Autotune%20-%20fixedwing.md).
 
