@@ -68,6 +68,11 @@ If you have migrated from BetaFlight to INAV. These gains will provide a safer s
 <img width="1112" height="349" alt="Higher performance quad starting tune" src="https://github.com/user-attachments/assets/0c5334df-9578-4f39-a9b5-b27e87c41217" />
 
 
+> [!warning] 
+> Make sure you also alter the default TPA values. With the above gain changes. To these -   
+TPA_RATE = 35   
+TPA_BREAKPOINT = 1550
+
 ## 4. Battery settings
 
 Add your batteries specifications into the CLI, under `# battery_profile`. Or in the Configurator _Configuration Tab_. This is a very important step.    
@@ -86,33 +91,37 @@ More in-depth battery setup information can be found [here](https://github.com/i
 
 ## 5. Selecting filters 
 
-At the time of writing this. INAV has the following software filter methods. They are used to isolate and remove vibration induced noise from the Gyro and Accelerometer data.
+At the time of writing this. INAV has the following software filter methods. They are used to isolate and remove vibration induced noise from the Gyro and Accelerometer data.  
+I've placed the gyro filters in the order of the ones I personally use from flight experience and log data, on both copters and planes, from first to last. Providing the best filtering and lowest latency.
 
 **Gyro -**
-* `gyro_filter_mode` - STATIC, DYNAMIC, ADAPTIVE
+* `gyro_filter_mode` - `STATIC, DYNAMIC, ADAPTIVE` (Adaptive works best with `dynamic_gyro_notch_enabled`)
 * `dynamic_gyro_notch_enabled` (default ON - aka Matrix filter)
-* `rpm_gyro_filter_enabled` (default OFF - ESC telemetry, non bi-directional Dshot)
-* `gyro_anti_aliasing_lpf_hz` (default ON - zero = OFF)
+* `gyro_main_lpf_hz` (can be increased for lower latency, leaving `gyro_filter_mode = Adaptive` and `dynamic_gyro_notch` to adequately do the work.)
+* `rpm_gyro_filter_enabled` (default OFF - ESC telemetry, NON bi-directional Dshot)
 * `gyro_lulu_enabled` (default OFF)
 * `smith_predictor_delay` (zero = default OFF)
-* `setpoint_kalman_enabled` (default ON - aka Unicon filter) 
+* `setpoint_kalman_enabled` (aka Unicon filter - default ON - Turn it OFF)
+* `gyro_anti_aliasing_lpf_hz` (default ON - do not alter)
 
 **Accelerometer -**
 * `acc_lpf_hz` (default of 15Hz is a good balance between performance and noise handling)
 * `acc_lpf_type` (filter type) - BIQUAD, PT1
 * `acc_notch_hz` (center frequency of the noise peak) - **Should only be used if the peak is narrow and known by log data**
 * `acc_notch_cutoff` (lowest practical frequency the notch should be set). **Only set if the above is used**
+
 > [!Tip] 
-> Accelerometer vibrations more often cause issues for navigation control, than Gyro induced vibrations.
+> Accelerometer vibrations more often cause issues for navigation control, than Gyro vibrations.
 >
+> Check `accVib` in your logs to see the crafts accelerometer vibration levels. Levels _continuously_ above 5000 are reason for concern.  
 > Lowering `acc_lpf_hz` below 7Hz in an attempt to filtering out vibrations, will begin to cause it's own problems. Making navigation control loose.
 
 _Filters add signal delay_. And they can only remove so much noise before it begins to effect flight performance. For this reason it is always better to mechanically setup your hardware first, and eliminate as many vibrations as possible. By balancing the motors and the props.   
 Just because the hardware is new. Does not mean it is well balanced from factory.   
 _If a motor isn't balanced correctly. You can generally hear it audibly, by REMOVING THE PROPS and running each of the motors individually through their rev range, using the motor sliders in the Outputs Tab._
 
-It's better to run a few good filters, than to run every filter available. Which will only add even more control latency, and often add no extra improvement.  
-I've placed the gyro filters in the order of the ones I personally use from flight experience, from first to last.
+> [!Note] 
+>It's better to run a few good filters, than to run every filter available. Which will only add even more latency, and often add no extra improvement.  
 
 Use silicon vibration dampeners for your flight controller. Do not tighten the stack bolts too tight. This will crush the dampener, reducing their ability to adsorb vibrations. Only tighten them firm enough to stop movement. You may have to use thread lock to prevent the nuts coming loose.
 
