@@ -1,6 +1,3 @@
- **This page is a work in progress until this message is removed**
-
-The aim of this page is to separate the tuning of the MC Navigation PIDs from the [Navigation modes](https://github.com/iNavFlight/inav/wiki/Navigation-modes) page. Its goal is also to have MC Nav PID tuning separate from FW Nav PID tuning. To de-clutter and make for easier reading.
 
 >[!Tip]
 >There is also a companion wiki page [GPS and Compass setup](https://github.com/iNavFlight/inav/wiki/GPS-and-Compass-setup), that is essential reading beforehand. The _Installation location_, _Setup_ and _Calibration_ of the GNSS/Magnetometer module, to providing the best navigation performance achievable, is of absolute importance.
@@ -31,13 +28,14 @@ Accounting for this detail can make your build a great success, or a disappointm
 
 _The following settings can be accessed using the Configurator CLI or **Tuning tab** under **Additional PID Gains**. Or by the CMS OSD stick menu's._
 
-**Altitude is referred too as the vertical or (Z) axis.**
-
-- POS P `nav_mc_pos_z_p` - defines how fast copter will attempt to compensate for altitude error (converts alt error to desired climb rate)
-- POS I `nav_mc_auto_climb_rate` - defines how fast copter will accelerate to reach desired climb rate 
-- VEL P `nav_mc_vel_z_p` - defines how much throttle the copter will add to achieve the desired acceleration/deceleration required to meet the POS_P and POS_I targets.
-- VEL I  `nav_mc_vel_z_i` - controls compensation for hover throttle, based on vertical air movement, thermals or ground-effect. Too much VEL I will lead to vertical oscillations, too low VEL I will cause drops or jumps when ALTHOLD is enabled.
-- VEL D `nav_mc_vel_z_d` - Acts as a dampener for VEL P and VEL I, to smooth their response and reduce oscillations caused by sensor variations.
+ 
+|           Controller                     |                   Function                       |
+|        ----------------                  |            -------------------------             |
+| POS P `nav_mc_pos_z_p`                   | Defines how fast copter will attempt to compensate for altitude error (converts alt error to desired climb rate |
+| POS I `nav_mc_auto_climb_rate`           | Defines how fast copter will accelerate to reach desired climb rate  |
+| VEL P `nav_mc_vel_z_p`                   | Defines how much throttle the copter will add to achieve the desired acceleration/deceleration required to meet the POS_P and POS_I targets
+| VEL I `nav_mc_vel_z_i`                   | Controls compensation for hover throttle, based on vertical air movement, thermals, ground-effect and models weight to a degree. Too much VEL I will lead to vertical oscillations, too low VEL I will cause drops or jumps when ALTHOLD is enabled |
+| VEL D `nav_mc_vel_z_d`                   | Acts as a dampener for VEL P and VEL I, to smooth their response and reduce oscillations caused by sensor variations |
 
 
 ### ALTITUDE POS + VEL PID Tuning:
@@ -100,22 +98,18 @@ This is best done by logging flight controller data. And gauging the changes wit
 - Waypoint interception and turning action can be altered by [nav_wp_radius](https://github.com/iNavFlight/inav/blob/master/docs/Settings.md#nav_wp_radius).  It can be useful to increase this setting if `nav_mc_bank_angle` and `nav_auto_speed` are also increase for higher navigation speed. This can prevent overshoot of the WP marker, and allow turning to commence earlier on a downwind leg.    
 A value between 6 - 8 meters is useful if  `nav_auto_speed = 2000` (maximum allowable nav speed).
 
-**Position XY:**
-- `nav_mc_pos_xy_p` - Controls how fast the copter will fly towards the target position. This is a multiplier to convert the distance to the target velocity.
-
-**Velocity XY:**
-- `nav_mc_vel_xy_p` - Controls velocity to acceleration. Increasing the gain will provide a stronger response when position error occurs. 
-- `nav_mc_vel_xy_i` - Increasing this gain can compensation for position drift, caused by the wind. 
-- `nav_mc_vel_xy_d` - Increasing this gain can help smooth the P gain response, and lower the chance of target overshoot, up to a point.
-- `nav_mc_vel_xy_ff` - Attempts to predict velocity to acceleration disturbances via sensory input, to actively reduce the controllers response time.
-- `nav_mc_vel_xy_dterm_attenuation` - Attenuation of VEL_XY_D controller in %. Providing a smoother control response when the copter is navigating at speed. VEL_XY_D  is not attenuated at low speeds, braking or accelerating. Some copters may react smoother with lower attenuation applied.
-- `nav_mc_vel_xy_dterm_attenuation_start` - A point in percentage between the current horizontal velocity and the target, when VEL_XY_D attenuation begins.
-- `nav_mc_vel_xy_dterm_attenuation_end`- A point in percentage between the current horizontal velocity and the target, when VEL_XY_D attenuation reaches the `nav_mc_vel_xy_dterm_attenuation` value.
-- `nav_mc_vel_xy_dterm_lpf_hz` - 
-Low pass filter cutoff frequency for the VEL_XY_D controller attenuation. To allow for a smoother target response when traveling at `nav_auto_speed` or `nav_max_auto_speed`. The default cutoff is already low. However, lowering it to 1, can still help on copters that pitch/roll bounce, as a result of over compensating to meet the rolling velocity target speed. 
-
-**Heading:**
-- `nav_mc_heading_p` - Controls the strength that the yaw axis will track the IMU's Compass derived heading target. 
+|       Controller      |         Function              |
+|    ------------------ |      ---------------          |
+| `nav_mc_pos_xy_p`     | Controls how fast the copter will fly towards the target position. This is a multiplier to convert the distance to the target velocity |
+| `nav_mc_vel_xy_p`     | Controls velocity to acceleration. Increasing the gain will provide a stronger response when position error occurs |
+| `nav_mc_vel_xy_i`     | Increasing this gain can compensation for position drift, caused by the wind |
+| `nav_mc_vel_xy_d`     | Increasing this gain can help smooth the P gain response, and lower the chance of target overshoot, up to a point |
+| `nav_mc_vel_xy_ff`    | Attempts to predict velocity to acceleration disturbances via sensory input, to actively reduce the controllers response time |
+| `nav_mc_vel_xy_dterm_attenuation` | Attenuation of VEL_XY_D controller in %. Providing a smoother control response when the copter is navigating at speed. VEL_XY_D  is not attenuated at low speeds, braking or accelerating. Some copters may react smoother with lower attenuation applied |
+| `nav_mc_vel_xy_dterm_attenuation_start` | A point in percentage between the current horizontal velocity and the target, when VEL_XY_D attenuation begins |
+| `nav_mc_vel_xy_dterm_attenuation_end` | A point in percentage between the current horizontal velocity and the target, when VEL_XY_D attenuation reaches the `nav_mc_vel_xy_dterm_attenuation` value |
+| `nav_mc_vel_xy_dterm_lpf_hz`  | Low pass filter cutoff frequency for the VEL_XY_D controller attenuation. To allow for a smoother target response when traveling at `nav_auto_speed` or `nav_max_auto_speed`. The default cutoff is already low. However, lowering it to 1, can still help on copters that pitch/roll bounce, as a result of over compensating to meet the rolling velocity target speed |
+|  `nav_mc_heading_p`  | Controls the strength that the yaw axis will track the IMU's GPS CoG or Compass derived heading target |
 
 
 ## Tuning Level Controller:
