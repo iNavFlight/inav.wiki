@@ -117,11 +117,11 @@ This is best done by logging the flight data. And gauging the changes with one o
 
  _The following settings can be accessed using the Configurator **Tuning tab** and **Advanced Tuning tab**. Or the CLI and CMS OSD stick menu's._
 
-
-**Position XY gains:**
+### Position XY gains
 - `nav_fw_pos_xy_p` - Controls how fast the airplane will attempt to use the roll and yaw axis to align its trajectory with the target position. This includes the strength it will apply to turning and re-aligning with the track after a turn.
 - `nav_fw_pos_xy_i` - Increasing this gain can compensate for trajectory drift caused by the wind. But should be used sparingly on elevon aircraft.
-- `nav_fw_pos_xy_d` - Increasing this gain can help smooth the P gain response. But if increased too much, it can cause over-shooting of the target trajectory alignment. 
+- `nav_fw_pos_xy_d` - Increasing this gain can help smooth the P gain response. But if increased too much, it can cause over-shooting of the target trajectory alignment.   
+_**INAV 10** uses measurement in place or error, reducing unnecessary calculations and d-term noise._ 
 - `nav_fw_cruise_thr` - Should be set to the airplanes optimal cruise speed. Keeping the average airspeed less than 75km/h, will obtain the highest accuracy. 
 
 
@@ -140,7 +140,7 @@ The advantage of this, is you won't need to tune the PID gains. You can leave th
 
 Fixedwing stabilization uses the [TURN ASSIST](https://github.com/iNavFlight/inav/wiki/Modes#turn-assist) feature to help maintain control over the aircraft. It is active in all navigation modes. But can be disabled in the modes tab if desired.
 
-Fixedwing AutoTune does not operate on the yaw axis. This means the tuning has to be done [manually](https://github.com/iNavFlight/inav/wiki/Tune-INAV-PID%E2%80%90FF-controller-for-fixedwing#manually-tuning-rates-and-feedforward---how-it-works).  
+Yaw feedforward and rate tuning often provides better results when done [manually](https://github.com/iNavFlight/inav/wiki/Tune-INAV-PID%E2%80%90FF-controller-for-fixedwing#manually-tuning-rates-and-feedforward---how-it-works).  
 The gains you derive when tuning the Yaw PID controller will differ, depending on the control method used.   
 A Rudder induces yaw rotation from control surface area and deflection. While Differential thrust or Vectored thrust does so actively. Meaning the _Gains_ , _Feedforward_ and _Mixers_ adjustments will be more sensitive to change if using the latter on more powerful models.  
 _Differential thrust yaw stabilization strength is also dependent on how much throttle stick you have applied._ 
@@ -171,7 +171,7 @@ _Once navigation is tested, and it shows no undesirable results, like over corre
 Navigation testing should **also** be done in windier conditions, to ensure yaw stabilization operates correctly when being pushed by sustained wind gusts._
 
 
-**Heading and related gains:**
+### Heading and related gains
 - `nav_fw_heading_p` - Sets the strength the IMU heading target will be held. Heading data is updated from the GNSS course and/or mag bearing. 
 - `nav_use_fw_yaw_control`- When enabled, it will activate the fixedwing _yaw heading controller_ settings below. TURN ASSIST will allow it to be used with elevon aircraft. But it will not experience the full benefits of an airplane that has yaw control.
 - `nav_fw_pos_hdg_p` - Sets the strength the heading trajectory target is tracking. 
