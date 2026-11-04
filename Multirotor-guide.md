@@ -54,7 +54,7 @@ If you wish to run your own tune. Turn off the ENABLED button.
 > The default presets many not always be correct. Due to the influence your selected hardware can have upon the PID tune.    
 >
 > **Example:** A lower powered 5" cruiser running on a 3 cell battery, will generally require a different tune from a 5" race quad running on a 6 cell battery.   
-> The reason being is because the 6s quad will provide far more impulse thrust per weight for the PID controller to work with. Actually making tuning easier. But often requires some of the gains to be lower from the default, because the PID setpoint error can be dealt with much faster.
+> The reason being is because the 6s quad will provide far more impulse thrust per weight for the PID controller to work with. Actually making tuning easier. But it will often require the gains to be lower from the default, because the PID setpoint error can be dealt with much faster.
 
 The image below shows an example of the preset tune for a 7" multicopter.
 
@@ -69,46 +69,54 @@ If you have migrated from BetaFlight to INAV. These gains will provide a safer s
 
 
 > [!warning] 
-> Make sure you also alter the default TPA values. With the above gain changes. To these -   
-TPA_RATE = 35   
-TPA_BREAKPOINT = 1550
+> Make sure you also alter the default TPA values with the above gain changes, to these -   
+`TPA_rate = 35`   
+`TPA_breakpoint = 1550`
 
 ## 4. Battery settings
 
 Add your batteries specifications into the CLI, under `# battery_profile`. Or in the Configurator _Configuration Tab_. This is a very important step.    
 Overlooking this step can cause your battery to become over discharged during the flight, leading to a crash. 
 
-* `vbat_warning_cell_voltage` - _Pre-warning_. Set to 3.6v is good for a LiPo. 
-* `vbat_min_cell_voltage` - _Time to land_. Set to 3.4v is good for a LiPo.   
+* `vbat_warning_cell_voltage` - _Pre-warning_. Set to 3.65v is good for a LiPo. 
+* `vbat_min_cell_voltage` - _Time to land_. Set to 3.55v is good for a LiPo.   
 * `battery_capacity` - Set to the rated `mAh` capacity of your battery pack.  
 * `battery_capacity_warning` - Generally set to 25%. Which is 25% of the batteries rated capacity. 
 * `battery_capacity_critical` - Set to 20%. 
 
 > [!Note] 
-> Continually discharging many lithium chemistry batteries below 20% of their rated capacity under higher loads, can reduce its capacity, and also shorten the batteries life expectancy.
+> Continually discharging many lithium chemistry batteries below 20% of their rated capacity under higher loads, can reduce the batteries capacity, and also shorten its life expectancy.
 
 More in-depth battery setup information can be found [here](https://github.com/iNavFlight/inav/blob/master/docs/Battery.md).
 
 ## 5. Selecting filters 
 
-At the time of writing this. INAV has the following software filter methods. They are used to isolate and remove vibration induced noise from the Gyro and Accelerometer data.  
+INAV has the following software filter methods. They are used to isolate and remove vibration induced noise from the Gyro and Accelerometer data.  
 I've placed the gyro filters in the order of the ones I personally use from flight experience and log data, on both copters and planes, from first to last. Providing the best filtering and lowest latency.
 
-**Gyro -**
-* `gyro_filter_mode` - `STATIC, DYNAMIC, ADAPTIVE` (Adaptive works best with `dynamic_gyro_notch_enabled`)
-* `dynamic_gyro_notch_enabled` (default ON - aka Matrix filter)
-* `gyro_main_lpf_hz` (can be increased for lower latency, leaving `gyro_filter_mode = Adaptive` and `dynamic_gyro_notch` to adequately do the work.)
-* `rpm_gyro_filter_enabled` (default OFF - ESC telemetry, NON bi-directional Dshot)
-* `gyro_lulu_enabled` (default OFF)
-* `smith_predictor_delay` (zero = default OFF)
-* `setpoint_kalman_enabled` (aka Unicon filter - default ON - Turn it OFF)
-* `gyro_anti_aliasing_lpf_hz` (default ON - do not alter)
+> [!Note] 
+>It's better to run a few good filters, than to run every filter available. Which will only add even more latency, and often no extra improvement. 
 
-**Accelerometer -**
-* `acc_lpf_hz` (default of 15Hz is a good balance between performance and noise handling)
-* `acc_lpf_type` (filter type) - BIQUAD, PT1
-* `acc_notch_hz` (center frequency of the noise peak) - **Should only be used if the peak is narrow and known by log data**
-* `acc_notch_cutoff` (lowest practical frequency the notch should be set). **Only set if the above is used**
+**Gyro Filters**
+|           Type              |        Activation state     |                     Details                            |
+|         ------------        |        ----------------     |                    ---------                           |
+| `dynamic_gyro_notch_enabled`|       Default ON            |        aka Matrix filter                               |
+| `gyro_filter_mode`          | `STATIC, DYNAMIC, ADAPTIVE` | ADAPTIVE works best with `dynamic_gyro_notch_enabled`  |
+| `gyro_main_lpf_hz`          |       Default ON            | Can be increased for lower latency, leaving the `gyro_filter_mode = ADAPTIVE` and `dynamic_gyro_notch` to adequately do the work |
+| `rpm_gyro_filter_enabled`   |       Default OFF           |  ESC telemetry, NON bi-directional Dshot               |
+| `gyro_lulu_enabled`         |       Default OFF           |                                                        |
+| `smith_predictor_delay`     |       Default OFF           |                                                        |
+| `setpoint_kalman_enabled`   |   Default ON                |    **Turn it OFF**  - aka Unicon filter                |
+| `gyro_anti_aliasing_lpf_hz` |   Default ON                |         Do not alter                                   |
+
+**Accelerometer Filters**
+|      Type               |        Activation state          |           Details                                     |
+|     --------            |        ---------------           |          --------                                     |
+| `acc_lpf_hz`            |     Default ON                   | Default LP cutoff of 15Hz is a good balance between performance and noise handling |
+| `acc_lpf_type`          |     BIQUAD, PT1                  | BIQUAD is default. It provides better filtering, but also adds more latency than a PT1 |
+| `acc_notch_hz`          |     Default 0 = OFF              | Center frequency of the noise peak - **Should only be used if the peak is narrow and known by log data** |  
+| `acc_notch_cutoff`      |     Default 1                    | **Only set if the above is used**. Lowest practical frequency the notch should be set, should not be below 8Hz |
+
 
 > [!Tip] 
 > Accelerometer vibrations more often cause issues for navigation control, than Gyro vibrations.
@@ -116,14 +124,12 @@ I've placed the gyro filters in the order of the ones I personally use from flig
 > Check `accVib` in your logs to see the crafts accelerometer vibration levels. Levels _continuously_ above 5000 are reason for concern.  
 > Lowering `acc_lpf_hz` below 7Hz in an attempt to filtering out vibrations, will begin to cause it's own problems. Making navigation control loose.
 
-_Filters add signal delay_. And they can only remove so much noise before it begins to effect flight performance. For this reason it is always better to mechanically setup your hardware first, and eliminate as many vibrations as possible. By balancing the motors and the props.   
-Just because the hardware is new. Does not mean it is well balanced from factory.   
-_If a motor isn't balanced correctly. You can generally hear it audibly, by REMOVING THE PROPS and running each of the motors individually through their rev range, using the motor sliders in the Outputs Tab._
+_Filters add signal delay_. And they can only remove so much noise before it begins to effect flight performance. For this reason it is always better to mechanically setup your hardware first, to eliminate as many vibrations as possible. This can be done by balancing the motors and the propellers.     
+**Just because the hardware is new. Does not mean it is well balanced from factory.**   
+_If a motor isn't balanced correctly, you can generally hear it audibly. REMOVE THE PROPS and running each of the motors individually through their rev range, using the motor sliders in the Outputs Tab._
+ 
 
-> [!Note] 
->It's better to run a few good filters, than to run every filter available. Which will only add even more latency, and often add no extra improvement.  
-
-Use silicon vibration dampeners for your flight controller. Do not tighten the stack bolts too tight. This will crush the dampener, reducing their ability to adsorb vibrations. Only tighten them firm enough to stop movement. You may have to use thread lock to prevent the nuts coming loose.
+Use silicon vibration dampeners to mount your flight controller. Do not tighten the stack bolts too tight. This will crush the dampener, reducing their ability to adsorb vibrations. Only tighten them firm enough to stop movement. You may have to use thread lock to prevent the nuts coming loose.
 
 
 ## 6. Get to know the CLI values.
