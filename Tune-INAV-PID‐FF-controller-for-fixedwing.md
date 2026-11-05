@@ -82,11 +82,9 @@ You can also use a [Python script](https://gist.github.com/nmaggioni/e42d3f4eb24
 
 
 _Other settings which can influence the tune are -_
-* [Looptime](https://github.com/iNavFlight/inav/blob/master/docs/Settings.md#looptime) can influence PID tuning. It is recommended to tune with the specific looptime you choose, and not change once tuned.    
-Higher looptime will allow the I-term to respond faster to target error, both in accumulating it (windup) and correcting for overshoot of the error (unwind). But it is not always beneficial for fixedwing platforms. 
 
 * [Gyro_main_lpf_hz](https://github.com/iNavFlight/inav/blob/master/docs/Settings.md#gyro_main_lpf_hz) can reduce axis jitter if set lower, by reducing the update rate, which can make stabilization more fluid and less jittery under some wind conditions.   
-Or you can increase it to reduce filter latency. Which might allow the servo's to react faster to stabilization correction, if tuned tighter using fixedwing airspeed PID attenuation and boost.
+But if your model is relatively free from propeller/motor vibrations. It is better to increase the `Gyro_main_lpf_hz` to reduce filter latency. Which will allow the servo's to react faster to stabilization correction, if tuned tighter using fixedwing airspeed PID attenuation and boost.
 
 * [Servo_lpf_hz](https://github.com/iNavFlight/inav/blob/master/docs/Settings.md#servo_lpf_hz) can be increased to provide less servo latency and a slightly faster reaction time for stabilization response. But it should also be noted that less filtering of the servo signal may cause the brushes in the servo motor to wear faster, leading to premature failure.   
 If `servo_lpf_hz` is increased. It must be done in sync with [servo_pwm_rate](https://github.com/iNavFlight/inav/blob/master/docs/Settings.md#servo_pwm_rate). `servo_lpf_hz` should not be set higher than half the value of the `servo_pwm_rate`.

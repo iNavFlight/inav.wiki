@@ -1,6 +1,4 @@
 
-The aim of this page is to separate the tuning of the FW Navigation PIDs from the [Navigation modes](https://github.com/iNavFlight/inav/wiki/Navigation-modes) page. Its goal is also to have FW Nav PID tuning separate from MC Nav PID tuning. To de-clutter and make for easier reading.
-
 >[!Tip]
 >There is also a companion wiki page [GPS and Compass setup](https://github.com/iNavFlight/inav/wiki/GPS-and-Compass-setup). Which is essential reading beforehand. The _Installation location_, _Setup_ and _Calibration_ of the GNSS/Magnetometer module, in providing the best navigation performance achievable, is of absolute importance.  
 Accounting for this detail will make your build a greater success. 
@@ -35,15 +33,17 @@ Take note of how the Rate/FF [Auto-tune](https://github.com/iNavFlight/inav/wiki
 
 Tuning of an airplanes Z axis controller should be done on a day no colder than 5°C, for the best outcome. Due to the effect temperature has on the Baro and IMU.
 
-_The following settings can be accessed using the Configurator **Tuning tab** and **Advanced Tuning tab**. Or the CLI and CMS OSD stick menu's._
-- `nav_fw_pos_z_p` - Controls velocity to acceleration. Increasing the gain will provide a stronger elevator/pitch2throttle response to reach the required altitude target.
-- `nav_fw_pos_z_i` - Attempts to compensate for climb rate fluctuations cause by turbulence, thermals etc. Use sparingly. It can only do so much on a fixedwing platform.
-- `nav_fw_pos_z_d` - Attempts to anticipate the magnitude of the error and dampen the POS_Z_P and POS_Z_I response to the process variables rate of change. Too much damping can lead to the climb rate error becoming incorrectly predicted, causing oscillations when the initial climb is commanded, or when holding the target altitude. Even becoming more exaggerated by an incorrectly tuned `fw_ff_pitch` response.  
-**NOTE**: _This has been altered for INAV 9.0. To use a measurement snap-shot of the process variable, instead of the variables rate of change. Which smooths the operation of the altitude Velocity and Position controllers, on a broader range of airframes and setups._
-- `nav_fw_pos_z_ff` - Attempts to provide a faster control response to meet the require target, based on altitude and gyro rate data. Depending on the aircraft's build specifics, lowering POS_Z_D and increasing POS_Z_FF may help. _* Not used with the altitude POSITION controller in INAV 9.0._
-- `nav_fw_alt_control_response` - Alters the altitude control response as the airplane gets closer to reaching the altitude target. Should be tuned together with POS_Z_D to get the best performance and trouble free use.
-- `fw_ff_pitch` - Passes the angular rate target directly to the servo mixer, bypassing the gyro PID loop stabilization.
-- `nav_fw_auto_climb_rate`- Maximum climb/descent rate in [cm/s], the airplane is allowed to reach in modes that control altitude.
+_The following settings can be accessed in the Configurator **Tuning tab** > **Additional PID Gains** and the **Advanced Tuning tab**. Or the CLI and CMS OSD stick menu's._
+
+|  Controller  |   CLI    |   Function |
+|   -------    |  ----    |   ------   |
+| POS Z P      | `nav_fw_pos_z_p` | Controls velocity to acceleration. Increasing the gain will provide a stronger elevator/pitch2throttle response to reach the required altitude target |
+| POS Z I  |    `nav_fw_pos_z_i` | Attempts to compensate for climb rate fluctuations cause by turbulence, thermals etc. Use sparingly. It can only do so much on a fixedwing platform |
+| POS Z D | `nav_fw_pos_z_d`  | Attempts to anticipate the magnitude of the error and dampen the POS_Z_P and POS_Z_I response to the process variables rate of change. Too much damping can lead to the climb rate error becoming incorrectly predicted, causing oscillations when the initial climb is commanded, or when holding the target altitude. Even becoming more exaggerated by an incorrectly tuned `fw_ff_pitch` response.  **NOTE**: _This has been altered for INAV 9.0. To use a measurement snap-shot of the process variable, instead of the variables rate of change. Which smooths the operation of the altitude Velocity and Position controllers, on a broader range of airframes and setups._ |
+| POS Z FF | `nav_fw_pos_z_ff` |  Attempts to provide a faster control response to meet the require target, based on altitude and gyro rate data | Depending on the aircraft's build specifics, lowering POS_Z_D and increasing POS_Z_FF may help. _* Not used with the altitude POSITION controller in INAV 9.0._ |
+|   |  `nav_fw_alt_control_response` | Alters the altitude control response as the airplane gets closer to reaching the altitude target. Should be tuned together with POS_Z_D to get the best performance and trouble free use |
+|   | `fw_ff_pitch` |  Passes the angular rate target directly to the servo mixer, bypassing the gyro PID loop stabilization |
+|   | `nav_fw_auto_climb_rate` | Maximum climb/descent rate in [cm/s], the airplane is allowed to reach in modes that control altitude |
 
 ### Altitude control methods:
 
@@ -108,21 +108,23 @@ While [nav_fw_pitch2thr_threshold](https://github.com/iNavFlight/inav/blob/maste
 
 **Make sure these hardware conditions are addressed first, before you attempt to tune the navigation POS, VEL and HEADING PID's.**
 
-### Horizontal POS PID Tuning: 
+### Horizontal POS + SPEED PID Tuning: 
 
 Tuning of an airplanes XY axis controllers should be done on a day no colder than 5°C, for the best outcome. This is due to the effect temperature has on the IMU.
 
 _When tuning the Nav XY controllers, you require a means to reference the WP markers, to _real-time_ heading and turning positions.    
-This is best done by logging the flight data. And gauging the changes with one or all of the following software's: [MWP Tools](https://codeberg.org/stronnag/mwptools/releases) , [INAV Blackbox Explorer](https://github.com/iNavFlight/blackbox-log-viewer/releases) or [Blackbox Tools](https://github.com/iNavFlight/blackbox-tools/releases/tag/v8.0.0)_
+This is best done by logging the flight data. And gauging the changes with one or all of the following software's: [KiteGC](https://github.com/b14ckyy/Kite-GC/releases) , [MWP Tools](https://codeberg.org/stronnag/mwptools/releases) , [INAV Blackbox Explorer](https://github.com/iNavFlight/blackbox-log-viewer/releases) or [Blackbox Tools](https://github.com/iNavFlight/blackbox-tools/releases/tag/v8.0.0)_
 
- _The following settings can be accessed using the Configurator **Tuning tab** and **Advanced Tuning tab**. Or the CLI and CMS OSD stick menu's._
+ _The following settings can be accessed in the Configurator **Tuning tab** > **Additional PID Gains** and the **Advanced Tuning tab**. Or the CLI and CMS OSD stick menu's._
 
-
-**Position XY gains:**
-- `nav_fw_pos_xy_p` - Controls how fast the airplane will attempt to use the roll and yaw axis to align its trajectory with the target position. This includes the strength it will apply to turning and re-aligning with the track after a turn.
-- `nav_fw_pos_xy_i` - Increasing this gain can compensate for trajectory drift caused by the wind. But should be used sparingly on elevon aircraft.
-- `nav_fw_pos_xy_d` - Increasing this gain can help smooth the P gain response. But if increased too much, it can cause over-shooting of the target trajectory alignment. 
-- `nav_fw_cruise_thr` - Should be set to the airplanes optimal cruise speed. Keeping the average airspeed less than 75km/h, will obtain the highest accuracy. 
+|  Controller   |   CLI    |      Function    |
+|   -------     |  -----   |     ----------   |
+| POS XY P | `nav_fw_pos_xy_p` | Controls how fast the airplane will attempt to use the roll and yaw axis to align its trajectory with the target position. This includes the strength it will apply to turning and re-aligning with the track after a turn |
+| POS XY I |  `nav_fw_pos_xy_i` | Increasing this gain can compensate for trajectory drift caused by the wind. But should be used sparingly on elevon aircraft |
+| POS XY D | `nav_fw_pos_xy_d` | Increasing this gain can help smooth the P gain response. But if increased too much, it can cause over-shooting of the target trajectory alignment.  _**INAV 10** uses measurement in place or error, reducing unnecessary calculations and d-term noise._ |
+|    | `nav_fw_cruise_thr` | Should be set to the airplanes optimal cruise speed. Keeping the average airspeed less than 75km/h, will obtain the highest accuracy |
+| AUTO SPEED P | `nav_fw_auto_speed_p` | Increasing this gain will allow the speed setpoint to be reached faster |     
+| AUTO SPEED I | `nav_fw_auto_speed_i` | Increasing this gain will cause the speed setpoint to be held tighter |
 
 
 ## Heading Yaw Tuning - XY axis:
@@ -140,7 +142,7 @@ The advantage of this, is you won't need to tune the PID gains. You can leave th
 
 Fixedwing stabilization uses the [TURN ASSIST](https://github.com/iNavFlight/inav/wiki/Modes#turn-assist) feature to help maintain control over the aircraft. It is active in all navigation modes. But can be disabled in the modes tab if desired.
 
-Fixedwing AutoTune does not operate on the yaw axis. This means the tuning has to be done [manually](https://github.com/iNavFlight/inav/wiki/Tune-INAV-PID%E2%80%90FF-controller-for-fixedwing#manually-tuning-rates-and-feedforward---how-it-works).  
+Yaw feedforward and rate tuning often provides better results when done [manually](https://github.com/iNavFlight/inav/wiki/Tune-INAV-PID%E2%80%90FF-controller-for-fixedwing#manually-tuning-rates-and-feedforward---how-it-works).  
 The gains you derive when tuning the Yaw PID controller will differ, depending on the control method used.   
 A Rudder induces yaw rotation from control surface area and deflection. While Differential thrust or Vectored thrust does so actively. Meaning the _Gains_ , _Feedforward_ and _Mixers_ adjustments will be more sensitive to change if using the latter on more powerful models.  
 _Differential thrust yaw stabilization strength is also dependent on how much throttle stick you have applied._ 
@@ -171,16 +173,18 @@ _Once navigation is tested, and it shows no undesirable results, like over corre
 Navigation testing should **also** be done in windier conditions, to ensure yaw stabilization operates correctly when being pushed by sustained wind gusts._
 
 
-**Heading and related gains:**
-- `nav_fw_heading_p` - Sets the strength the IMU heading target will be held. Heading data is updated from the GNSS course and/or mag bearing. 
-- `nav_use_fw_yaw_control`- When enabled, it will activate the fixedwing _yaw heading controller_ settings below. TURN ASSIST will allow it to be used with elevon aircraft. But it will not experience the full benefits of an airplane that has yaw control.
-- `nav_fw_pos_hdg_p` - Sets the strength the heading trajectory target is tracking. 
-- `nav_fw_pos_hdg_i` - When used sparingly, it can filter-out heading target drift.
-- `nav_fw_pos_hdg_d` - Can smooth abrupt heading irregularity. But better suited to aircraft that have a means of yaw control.
-- `heading_hold_rate_limit` - Limits the yaw induced rotation rate the HEADING_HOLD controller can request from PID controller inner
-loop. It's independent from manual yaw rate and only active when HEADING_HOLD NAV flight modes are in use. _The default value is more suited to copters, and should be used cautiously on planes that have yaw control, if `nav_fw_control_smoothness` is default or set below 7._
-- `nav_cruise_yaw_rate` - Sets the yaw rotation rate in degrees that the airplane can be commanded via stick input, while in _Cruise/CourseHold_ modes.
-- `fw_yaw_iterm_freeze_bank_angle` - When enabled, it can help reduce the effect of the rudder counteracting aileron bank turns, by reducing yaw i-term error accumulation. It is only used for ANGLE, HORIZON or ACRO modes. It is not active in navigation modes, unless TURN ASSIST is disabled. 
+### Heading and related gains
+
+|  Controller  |   CLI     |    Function    |
+|   -------    |   ----    |    ---------   |
+| HEADING HOLD P | `nav_fw_heading_p` | Sets the strength the IMU heading target will be held. Heading data is updated from the GNSS course and/or mag bearing | 
+| POS HEADING ON | `nav_use_fw_yaw_control`| When enabled, it will activate the fixedwing _yaw heading controller_ settings below. TURN ASSIST will allow it to be used with elevon aircraft. But it will not experience the full benefits of an airplane that has yaw control |
+| POS HEADING P | `nav_fw_pos_hdg_p` | Sets the strength the heading trajectory target is tracking |
+| POS HEADING I | `nav_fw_pos_hdg_i` |  When used sparingly, it can filter-out heading target drift |
+| POS HEADING D | `nav_fw_pos_hdg_d` | Can smooth abrupt heading irregularity. But better suited to aircraft that have a means of yaw control |
+|  | `heading_hold_rate_limit` | Limits the yaw induced rotation rate the HEADING_HOLD controller can request from PID controller inner loop. It's independent from manual yaw rate and only active when HEADING_HOLD NAV flight modes are in use. _The default value is more suited to copters, and should be used cautiously on planes that have yaw control, if `nav_fw_control_smoothness` is default or set below 7._ |
+|  | `nav_cruise_yaw_rate` | Sets the yaw rotation rate in degrees that the airplane can be commanded via stick input, while in _Cruise/CourseHold_ modes |
+|  | `fw_yaw_iterm_freeze_bank_angle` | When enabled, it can help reduce the effect of the rudder counteracting aileron bank turns, by reducing yaw i-term error accumulation. It is only used for ANGLE, HORIZON or ACRO modes. It is not active in navigation modes, unless TURN ASSIST is disabled | 
 
 
 _In my experience. Enabling the `nav_fw_pos_hdg` controller combined with an airplane that has yaw control. i.e. A Rudder, Differential thrust or Vectored thrust, **when those yaw gains are tuned**. Will provide the most accurate turn/track response in a waypoint mission or RTH Trackback._

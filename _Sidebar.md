@@ -5,6 +5,7 @@
 <details>
 <summary>INAV Version Release Notes</summary>
 
+[10.0 Release Notes](10.0-Release-Notes)\
 [9.1.0 Release Notes](9.1.0-Release-Notes)\
 [9.0.0 Release Notes](9.0.0-Release-Notes)\
 [8.0.0 Release Notes](8.0.0-Release-Notes)\
@@ -38,10 +39,7 @@
 
 [Getting started with iNav](Getting-started-with-iNav)\
 [Fixed Wing Guide](Fixed-Wing-Guide)\
-[Howto: CC3D flight controller, minimOSD , telemetry and GPS for fixed wing](Howto:-CC3D-flight-controller,-minimOSD-,-telemetry-and-GPS-for-fixed-wing)\
-[Howto: CC3D flight controller, minimOSD, GPS and LTM telemetry for fixed wing](Howto:-CC3D-flight-controller,-minimOSD,-GPS-and-LTM-telemetry-for-fixed-wing)\
 [INAV for BetaFlight users](INAV-for-BetaFlight-users)\
-[launch mode](launch-mode)\
 [Multirotor guide](Multirotor-guide)\
 [YouTube video guides](YouTube-video-guides)\
 DevDocs [Getting Started.md](https://github.com/iNavFlight/inav/blob/master/docs/Getting%20Started.md)\
@@ -86,13 +84,17 @@ Set aircraft type and how its controlled
 [**Outputs Tab**](Outputs-Tab)\
 Set ESC Protocol and Servo Parameters
 
-**Modes Tab**\
+<details>
+<summary>Modes Tab</summary>
+
 Assign flight modes to transmitter switches\
 [Standard Modes](Modes)\
 [Navigation Modes](Navigation-modes)\
 [Return to Home](https://github.com/iNavFlight/inav/wiki/Navigation-Mode:-Return-to-Home)\
 [Fixed Wing Autolaunch](Fixed-Wing-Autolaunch)\
-[Auto Launch](Auto-Launch-(NAV_LAUNCH))
+[Auto Launch](Auto-Launch-(NAV_LAUNCH))\
+[Fixed Wing Auto Speed](Auto-Speed-Mode)
+</details>
 
 **Configuration Tab**\
 No wiki page currently
@@ -132,7 +134,6 @@ Setup and usage for terrain following & GPS-free position hold
 <details>
 <summary>OSD and VTx</summary>
 
-DevDocs [Betaflight 4.3 compatible OSD.md](https://github.com/iNavFlight/inav/blob/master/docs/Betaflight%204.3%20compatible%20OSD.md)\
 [OSD custom messages](OSD-custom-messages)\
 [OSD Hud and ESP32 radars](OSD-Hud-and-ESP32-radars)\
 DevDocs [OSD.md](https://github.com/iNavFlight/inav/blob/master/docs/OSD.md)\
@@ -192,8 +193,8 @@ Log when FC is connected via USB
 <details>
 <summary>Blackbox</summary>
 
-DevDocs [Blackbox.md](https://github.com/iNavFlight/inav/blob/master/docs/Blackbox.md)\
 [INAV blackbox variables](INAV-blackbox-variables)\
+DevDocs [Blackbox.md](https://github.com/iNavFlight/inav/blob/master/docs/Blackbox.md)\
 DevDocs [USB_Mass_Storage_(MSC)_mode.md](https://github.com/iNavFlight/inav/blob/master/docs/USB_Mass_Storage_(MSC)_mode.md)
 </details>
 
@@ -234,7 +235,8 @@ DevDocs [VTOL.md](https://github.com/iNavFlight/inav/blob/master/docs/VTOL.md)
 [Source Enums](https://github.com/iNavFlight/inav/blob/master/docs/development/msp/inav_enums_ref.md)\
 [Features safe to add and remove to fit your needs.](Features-safe-to-add-and-remove-to-fit-your-needs.)\
 [Developer info](Developer-info)\
-[Making a new Virtualbox to make your own INAV](Making-a-new-Virtualbox-to-make-your-own-INAV)\[OrangeRX LRS RX and OMNIBUS F4](OrangeRX-LRS-RX-and-OMNIBUS-F4)\
+[Making a new Virtualbox to make your own INAV](Making-a-new-Virtualbox-to-make-your-own-INAV)\
+[OrangeRX LRS RX and OMNIBUS F4](OrangeRX-LRS-RX-and-OMNIBUS-F4)\
 [Rate Dynamics](Rate-Dynamics)\
 [Target and Sensor support](Target-and-Sensor-support)\
 [Ublox 3.01 firmware and Galileo](Ublox-3.01-firmware-and-Galileo)\

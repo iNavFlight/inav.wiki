@@ -1,6 +1,3 @@
- **This page is a work in progress until this message is removed**
-
-The aim of this page is to separate the tuning of the MC Navigation PIDs from the [Navigation modes](https://github.com/iNavFlight/inav/wiki/Navigation-modes) page. Its goal is also to have MC Nav PID tuning separate from FW Nav PID tuning. To de-clutter and make for easier reading.
 
 >[!Tip]
 >There is also a companion wiki page [GPS and Compass setup](https://github.com/iNavFlight/inav/wiki/GPS-and-Compass-setup), that is essential reading beforehand. The _Installation location_, _Setup_ and _Calibration_ of the GNSS/Magnetometer module, to providing the best navigation performance achievable, is of absolute importance.
@@ -25,19 +22,20 @@ Accounting for this detail can make your build a great success, or a disappointm
 - Poor GNSS satellite accuracy and EPV altitude data - _Ensure you have a HDOP less than 1.2 for best precision. And never above 1.8. [Possible causes](https://github.com/iNavFlight/inav/wiki/GPS-and-Compass-setup#installing-the-gnss-unit---antenna-orientation)_
 - Seriously under-powered copter - _ALTHOLD is only able to compensate to some degree. If your copter hovers at 1700 linear throttle without any expo, ALTHOLD might fail to compensate._
 - Gaining altitude during fast flight - _Can be caused by increased air pressure being applied to the barometer. This is measured as a reduction in altitude - Try covering your barometer with open-cell foam._
-- Copter climbs vertically at a high rate, for a time - _High accelerometer vibrations from the motors, props or frame resonance._
+- Copter climbs vertically at a high rate, for a time - _High accelerometer vibrations from the motors, props or frame resonance. [Possible causes](https://github.com/iNavFlight/inav/wiki/Multirotor-guide#5-selecting-filters)_
 
 **Make sure these hardware conditions are addressed first, before you even attempt to tune the nav Altitude POS and VEL PID's.**
 
 _The following settings can be accessed using the Configurator CLI or **Tuning tab** under **Additional PID Gains**. Or by the CMS OSD stick menu's._
 
-**Altitude is referred too as the vertical or (Z) axis.**
-
-- POS P `nav_mc_pos_z_p` - defines how fast copter will attempt to compensate for altitude error (converts alt error to desired climb rate)
-- POS I `nav_mc_auto_climb_rate` - defines how fast copter will accelerate to reach desired climb rate 
-- VEL P `nav_mc_vel_z_p` - defines how much throttle the copter will add to achieve the desired acceleration/deceleration required to meet the POS_P and POS_I targets.
-- VEL I  `nav_mc_vel_z_i` - controls compensation for hover throttle, based on vertical air movement, thermals or ground-effect. Too much VEL I will lead to vertical oscillations, too low VEL I will cause drops or jumps when ALTHOLD is enabled.
-- VEL D `nav_mc_vel_z_d` - Acts as a dampener for VEL P and VEL I, to smooth their response and reduce oscillations caused by sensor variations.
+ 
+|      Controller         |         CLI        |                   Function                       |
+|      ----------------   |      -----         |            -------------------------             |
+| POS Z P | `nav_mc_pos_z_p`                   | Defines how fast copter will attempt to compensate for altitude error (converts altitude error to the desired climb rate) |
+| POS Z I | `nav_mc_auto_climb_rate`           | Defines how fast copter will accelerate to reach desired climb rate  |
+| VEL Z P | `nav_mc_vel_z_p`                   | Defines how much throttle the copter will add to achieve the desired acceleration/deceleration required to meet the POS_P and POS_I targets |
+| VEL Z I | `nav_mc_vel_z_i`                   | Controls compensation for hover throttle, based on vertical air movement, ground-effect and the models weight up to a point. Too much VEL I will lead to vertical oscillations, too low VEL I will cause drops or jumps when ALTHOLD is enabled |
+| VEL Z D | `nav_mc_vel_z_d`                   | Acts as a dampener for VEL P and VEL I, to smooth their response and reduce oscillations caused by sensor variations |
 
 
 ### ALTITUDE POS + VEL PID Tuning:
@@ -85,7 +83,7 @@ In cases when the barometer may be providing poor altitude data. Altitude estima
 Tuning of copter XY axis is **best** performed on a day no colder than 10°C. This is due to the effect temperature has on the IMU.
 
 _When tuning the Nav XY controllers, you require a means to reference the copters target position, to its _real-time_ turning or stopping position. Otherwise you are just guessing.   
-This is best done by logging flight controller data. And gauging the changes with one or all of the following software: [MWP Tools](https://codeberg.org/stronnag/mwptools/releases) , [INAV Blackbox Explorer](https://github.com/iNavFlight/blackbox-log-viewer/releases) or [Blackbox Tools](https://github.com/iNavFlight/blackbox-tools/releases/tag/v8.0.0)._
+This is best done by logging flight controller data. And gauging the changes with one or all of the following software: [KiteGC](https://github.com/b14ckyy/Kite-GC/releases) , [MWP Tools](https://codeberg.org/stronnag/mwptools/releases) , [INAV Blackbox Explorer](https://github.com/iNavFlight/blackbox-log-viewer/releases) or [Blackbox Tools](https://github.com/iNavFlight/blackbox-tools/releases/tag/v8.0.0)._
 
 
 
@@ -100,22 +98,18 @@ This is best done by logging flight controller data. And gauging the changes wit
 - Waypoint interception and turning action can be altered by [nav_wp_radius](https://github.com/iNavFlight/inav/blob/master/docs/Settings.md#nav_wp_radius).  It can be useful to increase this setting if `nav_mc_bank_angle` and `nav_auto_speed` are also increase for higher navigation speed. This can prevent overshoot of the WP marker, and allow turning to commence earlier on a downwind leg.    
 A value between 6 - 8 meters is useful if  `nav_auto_speed = 2000` (maximum allowable nav speed).
 
-**Position XY:**
-- `nav_mc_pos_xy_p` - Controls how fast the copter will fly towards the target position. This is a multiplier to convert the distance to the target velocity.
-
-**Velocity XY:**
-- `nav_mc_vel_xy_p` - Controls velocity to acceleration. Increasing the gain will provide a stronger response when position error occurs. 
-- `nav_mc_vel_xy_i` - Increasing this gain can compensation for position drift, caused by the wind. 
-- `nav_mc_vel_xy_d` - Increasing this gain can help smooth the P gain response, and lower the chance of target overshoot, up to a point.
-- `nav_mc_vel_xy_ff` - Attempts to predict velocity to acceleration disturbances via sensory input, to actively reduce the controllers response time.
-- `nav_mc_vel_xy_dterm_attenuation` - Attenuation of VEL_XY_D controller in %. Providing a smoother control response when the copter is navigating at speed. VEL_XY_D  is not attenuated at low speeds, braking or accelerating. Some copters may react smoother with lower attenuation applied.
-- `nav_mc_vel_xy_dterm_attenuation_start` - A point in percentage between the current horizontal velocity and the target, when VEL_XY_D attenuation begins.
-- `nav_mc_vel_xy_dterm_attenuation_end`- A point in percentage between the current horizontal velocity and the target, when VEL_XY_D attenuation reaches the `nav_mc_vel_xy_dterm_attenuation` value.
-- `nav_mc_vel_xy_dterm_lpf_hz` - 
-Low pass filter cutoff frequency for the VEL_XY_D controller attenuation. To allow for a smoother target response when traveling at `nav_auto_speed` or `nav_max_auto_speed`. The default cutoff is already low. However, lowering it to 1, can still help on copters that pitch/roll bounce, as a result of over compensating to meet the rolling velocity target speed. 
-
-**Heading:**
-- `nav_mc_heading_p` - Controls the strength that the yaw axis will track the IMU's Compass derived heading target. 
+|   Controller  |        CLI            |         Function              |
+|   ---------   |      -------          |      ---------------          |
+| POS XY P      |   `nav_mc_pos_xy_p`   | Controls how fast the copter will fly towards the target position. This is a multiplier to convert the distance to the target velocity |
+| VEL XY P      | `nav_mc_vel_xy_p`     | Controls velocity to acceleration. Increasing the gain will provide a stronger response when position error occurs |
+|  VEL XY I     | `nav_mc_vel_xy_i`     | Increasing this gain can compensation for position drift, caused by the wind |
+|  VEL XY D     | `nav_mc_vel_xy_d`     | Increasing this gain can help smooth the P gain response, and lower the chance of target overshoot, up to a point |
+| VEL XY FF     | `nav_mc_vel_xy_ff`    | Attempts to predict velocity to acceleration disturbances via sensory input, to actively reduce the controllers response time |
+|  | `nav_mc_vel_xy_dterm_attenuation` | Attenuation of VEL_XY_D controller in %. Providing a smoother control response when the copter is navigating at speed. VEL_XY_D  is not attenuated at low speeds, braking or accelerating. Some copters may react smoother with lower attenuation applied |
+|  | `nav_mc_vel_xy_dterm_attenuation_start` | A point in percentage between the current horizontal velocity and the target, when VEL_XY_D attenuation begins |
+| | `nav_mc_vel_xy_dterm_attenuation_end` | A point in percentage between the current horizontal velocity and the target, when VEL_XY_D attenuation reaches the `nav_mc_vel_xy_dterm_attenuation` value |
+|  | `nav_mc_vel_xy_dterm_lpf_hz`  | Low pass filter cutoff frequency for the VEL_XY_D controller attenuation. To allow for a smoother target response when traveling at `nav_auto_speed` or `nav_max_auto_speed`. The default cutoff is already low. However, lowering it to 1, can still help on copters that pitch/roll bounce, as a result of over compensating to meet the rolling velocity target speed |
+| NAV HEADING |  `nav_mc_heading_p`  | Controls the strength that the yaw axis will track the IMU's GPS CoG or Compass derived heading target |
 
 
 ## Tuning Level Controller:
@@ -124,8 +118,7 @@ Low pass filter cutoff frequency for the VEL_XY_D controller attenuation. To all
 Increasing its value beyond 30 can make the corresponding axis more jittery when trying to maintain a level attitude.  
 Its responsiveness will also be dependent on - **1)** Motor power **2)** ESC braking effect **3)** The tightness of the main stabilization PID tune.
 
- * `mc_i_level` works as a Low Pass Filter for the LEVEL controllers update rate. The default value of 15 is optimal, and works in conjunction with [`acc_lpf_hz`](https://github.com/iNavFlight/inav/wiki/Multirotor-guide#5-selecting-filters). This means that `fw_i_level` will add no benefit if set higher than the accelerometers low-pass cutoff frequency.   
-In some cases it may be better to lower it a few points. Because most larger multicopters can not adjust their level attitude at 15 times per second or greater.
+ * `mc_i_level` works as a Low Pass Filter for the LEVEL controllers update rate. The default value of 15 is optimal, and works in conjunction with [`acc_lpf_hz`](https://github.com/iNavFlight/inav/wiki/Multirotor-guide#5-selecting-filters). This means that `fw_i_level` will add no benefit if set higher than the accelerometers low-pass cutoff frequency. In some cases it may be better to lower it a few points. 
 
  * `mc_d_level` uses the present rate target and the calculated angle rate target. Which allows for transition between ANGLE (level) and ACRO (rate), to provide HORIZON mode.   
 When tuning this value. Increase or decrease the setting according to the stick position you want transition to occur. Generally it is better to have transition occur near full stick deflection. Meaning, it's your intent to perform an aerobatic maneuver.
@@ -142,8 +135,7 @@ To use the rangefinder capabilities of INAV you require two sensors - _Lidar_ / 
 - Matek 3901-L0X Lidar & Optical-Flow board
 - MicoAir MTF-01 Optical Flow & Lidar Sensor (prior to INAV 7.1.0)
 
-**Note:** When powering-up and initializing the rangefinder hardware. Ensure the Lidar sensor has a distance between it and the ground, equivalent to 1/4 of the sensors minimum operation range, based on sensor specs.
-
+**Note:** When powering-up and initializing the rangefinder hardware. Ensure the Lidar sensor lens has some distance between it and the ground.
 **Connecting and configuring the hardware:**
 
 Combination sensor boards are the easiest to setup. You only require one serial port to get the data from both sensors. i.e. Optical-flow and Lidar/sonar sensors. 
@@ -238,17 +230,20 @@ For use in POHOLD. But its value is also constrained by the `max_angle_inclinati
 _The Rangefinder (surface) and Optical-flow (flow) gains should only be tuned after the XYZ navigation PID's are optimally tuned._
 
 **Rangefinder** - Lidar or Sonar altitude terrain settings and sensor weights:
-- `rangefinder_median_filter` - Enables a 3-point median filter to helps smooth out altitude variations in the readout.
-- `nav_max_terrain_follow_alt` - Maximum allowable distance above the ground for altitude tracking in [CM], that directly maps throttle to altitude.
-- `inav_max_surface_altitude` - Maximum allowable altitude [CM] for the vertical position estimators validity check over a set time period.  
-Should be set approximately 20cm below `nav_max_terrain_follow_alt`. When it's set to the sensors max. _reliable_ working range.
-- `inav_w_z_surface_p` - Weight (cutoff frequency) for surface altitude applied to the Rangefinders estimated altitude. Setting is used when rangefinder is present, within its working distance above the ground. And/or _Surface mode_ is enabled.
-- `inav_w_z_surface_v` - Weight (cutoff frequency) for surface velocity applied to the Rangefinders estimated climb rate. Setting is used when rangefinder is present, within its working distance above the ground. And/or _Surface mode_ is enabled.
+|     Setting                |   Function       |
+|     ---------              |  ----------      |
+| `rangefinder_median_filter` | Enables a 3-point median filter to helps smooth out altitude variations in the readout |
+| `nav_max_terrain_follow_alt` | Maximum allowable distance above the ground for altitude tracking in [CM], that directly maps throttle to altitude |
+| `inav_max_surface_altitude` | Maximum allowable altitude [CM] for the vertical position estimators validity check over a set time period. Should be set approximately 20cm below `nav_max_terrain_follow_alt`. When it's set to the sensors max. _reliable_ working range |
+| `inav_w_z_surface_p` | Weight (cutoff frequency) for surface altitude applied to the Rangefinders estimated altitude. Setting is used when rangefinder is present, within its working distance above the ground. And/or _Surface mode_ is enabled |
+| `inav_w_z_surface_v` | Weight (cutoff frequency) for surface velocity applied to the Rangefinders estimated climb rate. Setting is used when rangefinder is present, within its working distance above the ground. And/or _Surface mode_ is enabled |
 
 **Optical-flow** - Terrain motion sensor weights:
-- `inav_w_xy_flow_p` - Optical flow sensor weight measurement for XY position. Also effected by light intensity.
-- `inav_w_xy_flow_v`- Optical flow sensor weight measurement for XY velocity. Also effected by light intensity and the texture of the terrain.
-- `inav_allow_dead_reckoning` - Defines if INAV will dead-reckon over short GPS outages. May also be useful for indoor Optical Flow navigation
+|   Setting       |         Function        |
+|   ------        |       -----------       |
+| `inav_w_xy_flow_p` | Optical flow sensor weight measurement for XY position. Also effected by light intensity |
+| `inav_w_xy_flow_v` | Optical flow sensor weight measurement for XY velocity. Also effected by light intensity and the texture of the terrain |
+| `inav_allow_dead_reckoning` | Defines if INAV will dead-reckon over short GPS outages. May also be useful for indoor Optical Flow navigation |
 
 Both Lidar and optical flow offer more precise altitude and position accuracy, when comparing to a GNSS module and Barometer. So it's possible to tune Pos_XY, Vel_XY, Pos_Z and Vel_Z PIDs higher than defaults.
 Here are PID settings that were tested with success:
