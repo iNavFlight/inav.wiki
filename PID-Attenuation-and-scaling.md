@@ -13,17 +13,22 @@ Multiple methods are used to accomplish this. Depending on whether it's a multic
 
 **Settings :**  
 
-* [TPA_Rate](https://github.com/iNavFlight/inav/blob/master/docs/Settings.md#tpa_rate) - percentage of PID attenuation that will occur when the throttle is increased above the `TPA_breakpoint`.  Range `0 - 100`
+* [TPA_Rate](https://github.com/iNavFlight/inav/blob/master/docs/Settings.md#tpa_rate) - The percentage of PID attenuation that will occur when the throttle is increased above the `TPA_breakpoint`.  Range `0 - 100`
 
-* [TPA_Breakpoint](https://github.com/iNavFlight/inav/blob/master/docs/Settings.md#tpa_breakpoint) - is the throttle [`uS`] value in the curve at which `TPA_Rate` will be applied. Below this value the PIDs are not attenuated at all.
+* [TPA_Breakpoint](https://github.com/iNavFlight/inav/blob/master/docs/Settings.md#tpa_breakpoint) - is the throttle [`uS`] value in the curve at which `TPA_Rate` will begin to be applied. Below this value the PIDs are not attenuated at all.
 
 ### How to use it?
 
-* Firstly, set `TPA_Rate = 15` as a starting point.  
-The PID's should be tuned in the approximate throttle range your copter will comfortably cruise at.  
-* Once the throttle is moved higher than this point, you may start experiencing oscillations. So begin increasing the `TPA_breakpoint` to a throttle value just prior to the onset of those oscillations.   
-* Then incrementally increase the `TPA_rate` value until the oscillations in the higher throttle ranges are gone.  
-_It may require increasing considerably higher on more powerful freestyle or race quads._  
+* Firstly, set `TPA_Rate = 0`. This will prevent the gains from being attenuated while you are tuning.
+
+* The PID's should be tuned in the approximate throttle range your copter will comfortably fly. This can be anywhere between 1300 to 1600us for a typical multicopter.
+
+* Perform some sharp stick moves on the Pitch, Roll and Yaw. Look over your logs. And alter the gains according to your builds requirements.
+
+* Once tuned, start doing some higher throttle speed runs. As the speed increases you may start experiencing motor oscillations. Take note of the throttle value this begins to occur. Land and add a throttle value 50us below that to the `TPA_breakpoint`. e.g. Oscillation occurs at 1700us, add 1650us to the breakpoint. And set `TPA_rate = 20` as a starting value.
+
+* Takeoff again and run a few more higher throttle speed runs. If the oscillations are now gone. You are finished. But if the motors still oscillate a little. Increase the `TPA_rate` another 10 percent. Continue to do this until the multicopter flys smoothly.
+_It may require increasing `TPA_rate` considerably higher on more powerful freestyle or race quads._  
 
 **Note** - TPA is not recommended for reverse motor 3D installs.
 
@@ -37,11 +42,11 @@ _It may require increasing considerably higher on more powerful freestyle or rac
 >Fixedwing dynamic PIDFF adjustment is broken into multiple methods, based on changes made in INAV 9.0.   
 >It is important to understand the operation of both new methods.    
 > 
->**[TPA and Pitch angle](https://github.com/iNavFlight/inav/wiki/PID-Attenuation-and-scaling#fixedwing-tpa-and-pitch-angle) must also be tuned, due to it becoming a fall-back if the _APA_ speed source fails**.   
+>**[TPA and Pitch angle](https://github.com/iNavFlight/inav/wiki/PID-Attenuation-and-scaling#fixedwing-tpa-and-pitch-angle) must also be tuned, due to it becoming a fall-back if the _APA_ airspeed source fails**.   
 > Loading the configurator **platform type** defaults for the _TPA and Pitch angle_ settings are workable. But may not be perfect for all aircraft.  
 >
 > Failure of an airspeed source will lead to the following fall-back order -  
-> `Pitot` **>** `Virtual` **>** `Throttle / Pitch`
+> `Pitot` **>** `Virtual` **>** `Throttle + Pitch`
 
 
 ## Fixedwing APA
@@ -53,28 +58,29 @@ _This method uses the planes airspeed to determine the optimal dynamic PIDFF gai
 **Settings :**  
 
 * `Fw_reference_airspeed` - Is the cruise airspeed at which your _PIDs_, _Rates_ and _Feedforwards_ should be optimally tuned, to provide a strong stabilization response.  
-It is from the `fw_reference_airspeed` that the gains will either be boosted at speeds below it, or attenuated at speeds above it. 
+It is from the `fw_reference_airspeed` that the gains will either be boosted at speeds below it, or attenuated at speeds above it.  
+Using [Fixedwing Auto Speed mode](https://github.com/iNavFlight/inav/wiki/Auto-Speed-Mode) can help hold the speed you set in `fw_reference_airspeed` while tuning the gains.
 
 * `apa_pow` - Sets how aggressively the gains will be dynamically adjusted from your base PIDFF tune. Range `0 - 200`  
-Increasing its value will boost the gains more aggressively below the `fw_reference_airspeed`, and attenuate them more aggressively above the `fw_reference_airspeed`, which is more applicable to aircraft that have a narrower flight speed envelope.    
+Increasing its value will boost the gains more aggressively below the `fw_reference_airspeed`, and attenuate them more aggressively above the `fw_reference_airspeed`.      
 While decreasing `apa_pow` will provide less aggressive gain scaling, allowing attenuation and boost to occur over a broader speed range. It effectively flattens the curve and stretches it to account for aircraft with a broader flight speed envelope. 
 
 
 **FUNCTION :**    
 
-Airspeed can be obtained from either a Pitot airspeed sensor. Or Virtual airspeed, derived from Wind estimation and GNSS data, _requiring a 3D satellite fix._.    
+Airspeed can be obtained from either a Pitot airspeed sensor. Or Virtual airspeed, derived from the wind estimator via GNSS data, _requiring a 3D satellite fix._.    
 As with the throttle `TPA_rate` setting, `APA_pow` also uses a similar scaling limit factor of `[2x boost]` 100% increase of the base gain tune - `[0.3 attenuation]` 70% reduction of the base gain tune.   
 Proportional and Derivative are scaled the same. While Integral is scaled at a lower rate.  
 
 > [!Caution]   
 > Neither airspeed source is perfect. A Pitot tube can become partially blocked in flight. And Virtual airspeed may fluctuate depending on its data quality. For this reason, do not tune your base PID gains too tight. For the same reason, do not increase `apa_pow` too far above 120, unless you have a slower airplane.    
 >
-> **Virtual airspeed requires a heading adjustment greater than 11.5° every 15 minutes. Otherwise the airspeed estimation will become stale.**
+> **Virtual airspeed requires a heading adjustment occasionally. Otherwise the airspeed estimation will become less trusted. One full 360° circle will provide the highest update accuracy.**
 
 ### How to use this?  
 
-* `apa_pow = 0` is disabled. Meaning the _TPA and Pitch angle_ control method is active by default.  
-To use airspeeed PID attenuation control. Ensure you have your Airspeed hardware source selected in the _Configuration tab_, under _Sensors and buses_.   
+* In versions before INAV 10, `apa_pow = 0` is disabled. Meaning the _TPA and Pitch angle_ control method is active by default.  
+To use airspeeed PID attenuation control. Ensure you have your Airspeed hardware source selected in the **Configuration tab** > **Sensors and buses**.     
 Think back, or estimate the highest airspeed your airplane can reach. Take note of the [plot curve](https://github.com/iNavFlight/inav/wiki/PID-Attenuation-and-scaling/#example-of-a-fixedwing-apa-curve) and set `apa_pow` according to that value. 
 
 > [!Note]
@@ -120,10 +126,10 @@ _This method uses the throttle position, combine with the airplanes climb or div
 
 * `TPA_breakpoint` -  is the throttle value when the base PID tune is not boosted or attenuated. This value should approximate the amount of throttle/thrust the airplane requires to hold its optimal cruise speed when flying in no wind, or a crosswind. Ideally you should aim for a throttle value that approximates the same speed as you have APA `fw_reference_airspeed` set.
 
-* `tpa_pitch_compensation` - is used to calculate the collective effect pitch _(gravity)_ will exert on-top of the raw throttle command, to _reverse_ the way gains are dynamically adjusted in response to the throttle. _Put simply - Boosted gains will begin to Attenuate, and Attenuated gains will begin to Boost under certain flight conditions._     
-Range `0 - 20` - default = 8  
-DECREASING its value will provide a weaker gravity induced pitch angle influence over the raw throttle, and therefor the gains.   
-While INCREASING it will provide a stronger pitch angle influence over the raw throttle.  _[See plot](https://github.com/iNavFlight/inav/wiki/PID-Attenuation-and-scaling/#example-of-a-fixedwing-tpa--pitch-angle)_ 
+* `tpa_pitch_compensation` - is used to calculate the collective effect pitch (gravity) will exert on-top of the raw throttle calculations, to reverse the way gains are dynamically adjusted in response to the commanded throttle.  
+Put simply - Gains boosted by throttle will begin to Attenuate, and gains attenuated by throttle will begin to Boost when a climb or dive is commanded. Range 0 - 20 - default = 8.  
+DECREASING its value will provide a weaker gravity induced pitch angle influence over the throttle altered gains. Conversely, INCREASING it will provide a stronger pitch angle influence over the throttle altered gains.   
+_[See plot](https://github.com/iNavFlight/inav/wiki/PID-Attenuation-and-scaling/#example-of-a-fixedwing-tpa--pitch-angle)_ 
 
 > [!Note] 
 >Setting `tpa_pitch_compensation = 0` causes fixedwing TPA to work as it did in pre-9.0 software. Which isn't desirable.
