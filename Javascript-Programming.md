@@ -120,7 +120,7 @@ inav.events.edge(() => inav.flight.armTimer > 1000, { duration: 0 }, () => {
 
 **Parameters:**
 - **condition**: Function returning boolean
-- **duration**: Minimum duration in ms (0 = instant, >0 = debounce)
+- **duration**: Minimum duration in ms (0 = instant, >0 = debounce). Must be a constant number
 - **action**: Function to execute once
 
 **Use when:**
@@ -256,7 +256,7 @@ inav.events.whenChanged(inav.flight.altitude, 10, () => {
 
 ### Comparisons
 - `===`, `>`, `<` (standard comparisons)
-- `inav.helpers.approxEqual(a, b, tolerance)` - approximate equality with tolerance
+- `inav.helpers.approxEqual(a, b)` - true when `b` is within 1% of `a`. The 1% is fixed and `a` must not be negative. For any other tolerance, compare with both limits: `x >= 950 && x <= 1050`
 
 ### Logical
 - `&&`, `||`, `!` (standard logical operators)
@@ -648,7 +648,7 @@ The INAV JavaScript API is accessed through the `inav` namespace:
 
 **Helper Functions:**
 - `inav.helpers.xor()`, `inav.helpers.nand()`, `inav.helpers.nor()` - Logical operations
-- `inav.helpers.approxEqual()` - Approximate comparison
+- `inav.helpers.approxEqual()` - Approximate comparison (within 1%)
 - `inav.helpers.mapInput()`, `inav.helpers.mapOutput()` - Scaling functions
 
 ---
@@ -673,7 +673,7 @@ The INAV JavaScript API is accessed through the `inav` namespace:
 - All INAV logic condition operations supported
 - RC channel state detection (LOW/MID/HIGH)
 - XOR/NAND/NOR logical operations
-- Approximate equality with tolerance
+- Approximate equality (within 1%)
 - MAP_INPUT/MAP_OUTPUT scaling functions
 - Timer and change detection functions
 - Flight mode detection (`flight.mode.poshold`, `flight.mode.rth`, etc.)
